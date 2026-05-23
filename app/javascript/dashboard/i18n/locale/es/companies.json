@@ -23,6 +23,95 @@
     "CONTACTS_COUNT": "{n} contacto | {n} contactos",
     "EMPTY_STATE": {
       "TITLE": "No se encontraron empresas"
+    },
+    "VIEW_DETAIL": "Ver detalle",
+    "NOT_FOUND": "Empresa no encontrada",
+    "COLLABORATORS": "Colaboradores",
+    "CONTACTS_LABEL": "contactos",
+    "ADD_COLLABORATOR": "Agregar colaborador",
+    "EDIT": "Editar",
+    "DELETE": "Eliminar",
+    "CARD": {
+      "VIEW_DETAIL": "Ver detalle"
+    },
+    "CONTACT_FORM": {
+      "TITLE_NEW": "Nuevo colaborador",
+      "TITLE_EDIT": "Editar colaborador",
+      "CONFIRM_NEW": "Agregar colaborador",
+      "CONFIRM_EDIT": "Guardar cambios",
+      "PERSONAL_DATA": "Datos personales",
+      "NAME_LABEL": "Nombre *",
+      "NAME_PLACEHOLDER": "Ej. Juan Pérez",
+      "EMAIL_LABEL": "Email",
+      "EMAIL_PLACEHOLDER": "correo@empresa.com",
+      "PHONE_LABEL": "Teléfono",
+      "PHONE_PLACEHOLDER": "+52 664 123 4567",
+      "VEHICLE_DATA": "Datos del vehículo",
+      "MODEL_LABEL": "Modelo",
+      "MODEL_PLACEHOLDER": "Ej. Freightliner Cascadia",
+      "YEAR_LABEL": "Año",
+      "YEAR_PLACEHOLDER": "Ej. 2023",
+      "PLATE_LABEL": "Placa",
+      "PLATE_PLACEHOLDER": "Ej. TIJ-4567",
+      "LITERS_LABEL": "Litros acumulados",
+      "LITERS_PLACEHOLDER": "0",
+      "STATION_LABEL": "Estación favorita",
+      "STATION_PLACEHOLDER": "Ej. Energy Gasolinera Playas",
+      "SUCCESS_CREATE": "Colaborador agregado",
+      "SUCCESS_UPDATE": "Colaborador actualizado",
+      "ERROR_CREATE": "Error al agregar colaborador",
+      "ERROR_UPDATE": "Error al actualizar colaborador"
+    },
+    "CONTACTS_TABLE": {
+      "NAME": "Nombre",
+      "PHONE": "Teléfono",
+      "VEHICLE": "Vehículo",
+      "PLATE": "Placa",
+      "LITERS": "Litros",
+      "FAVORITE_STATION": "Estación favorita",
+      "ACTIONS": "Acciones",
+      "EDIT_TOOLTIP": "Editar",
+      "DELETE_TOOLTIP": "Eliminar",
+      "EMPTY": "Sin colaboradores registrados",
+      "PAGE_INFO": "Página {current} de {total}",
+      "PREVIOUS": "Anterior",
+      "NEXT": "Siguiente"
+    },
+    "DETAIL": {
+      "DELETE_CONFIRM": "¿Eliminar a {name} de esta empresa?",
+      "DELETE_SUCCESS": "Colaborador eliminado",
+      "DELETE_ERROR": "Error al eliminar colaborador"
+    },
+    "FORM": {
+      "NAME_LABEL": "Nombre *",
+      "DOMAIN_LABEL": "Dominio",
+      "DESCRIPTION_LABEL": "Descripción",
+      "EDIT_TITLE": "Editar empresa",
+      "NEW_TITLE": "Nueva empresa",
+      "SAVE_CHANGES": "Guardar cambios",
+      "CREATE": "Crear empresa",
+      "SUCCESS_UPDATE": "Empresa actualizada correctamente",
+      "SUCCESS_CREATE": "Empresa creada correctamente",
+      "ERROR_UPDATE": "Error al actualizar la empresa",
+      "ERROR_CREATE": "Error al crear la empresa"
+    },
+    "STATS": {
+      "TOTAL_LITERS": "Total Litros",
+      "LITERS_ACCUMULATED": "litros acumulados",
+      "VEHICLES": "Vehículos",
+      "UNITS_REGISTERED": "unidades registradas",
+      "PREFERRED_STATION": "Estación Preferida",
+      "NO_DATA": "Sin datos",
+      "WHERE_THEY_REFUEL": "donde más cargan",
+      "COLLABORATORS_LABEL": "Colaboradores",
+      "REGISTERED": "registrados"
+    },
+    "CONFIRM_DELETE": {
+      "TITLE": "Eliminar empresa",
+      "DESCRIPTION": "¿Estás seguro de que deseas eliminar la empresa ''{name}''? Esta acción no se puede deshacer.",
+      "CONFIRM_LABEL": "Eliminar",
+      "SUCCESS": "Empresa eliminada correctamente",
+      "ERROR": "Error al eliminar la empresa"
     }
   },
   "COMPANIES_LAYOUT": {

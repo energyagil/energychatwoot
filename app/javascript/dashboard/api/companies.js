@@ -32,6 +32,14 @@ class CompanyAPI extends ApiClient {
     const requestURL = `${this.url}/search?${buildSearchParams(query, page, sort)}`;
     return axios.get(requestURL);
   }
+
+  getContacts(companyId, page = 1) {
+    return axios.get(`${this.url}/${companyId}/contacts?page=${page}`);
+  }
+
+  getStats(companyId) {
+    return axios.get(`${this.url}/${companyId}/stats`);
+  }
 }
 
 export default new CompanyAPI();

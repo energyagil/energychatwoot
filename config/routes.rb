@@ -175,6 +175,34 @@ Rails.application.routes.draw do
             collection do
               get :search
             end
+            member do
+              get :contacts
+              get :stats
+            end
+          end
+          resources :pipelines do
+            collection do
+              get :stats_all
+              get :agent_summary
+              get :channel_report
+            end
+            member do
+              get :stats
+            end
+            resources :stages, only: [:index, :create, :update, :destroy],
+                               controller: 'pipeline_stages' do
+              post :reorder, on: :collection
+            end
+            resources :opportunities, only: [:index, :show, :create, :update, :destroy],
+                                      controller: 'pipeline_opportunities' do
+              post :move, on: :member
+              resources :notes, only: [:index, :create, :destroy],
+                                controller: 'pipeline_notes'
+              resources :activities, only: [:index, :create, :destroy],
+                                     controller: 'pipeline_activities' do
+                get :summary, on: :collection
+              end
+            end
           end
           resources :contacts, only: [:index, :show, :update, :create, :destroy] do
             collection do

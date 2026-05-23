@@ -646,5 +646,88 @@
     "AVG_REPLY_TIME": "Avg. Customer Waiting Time",
     "RESOLUTION_COUNT": "Número de resoluciones",
     "CONVERSATIONS": "Núm. de conversaciones"
+  },
+  "CHANNEL_REPORTS": {
+    "TITLE": "Reporte por Canales",
+    "SUBTITLE": "Conversaciones, mensajes y pipeline por canal de comunicación",
+    "ERROR_LOADING": "No se pudieron cargar los datos",
+    "PERIOD": {
+      "ALL_TIME": "Todo el tiempo",
+      "LAST_7_DAYS": "Últimos 7 días",
+      "LAST_30_DAYS": "Últimos 30 días",
+      "THIS_MONTH": "Este mes",
+      "LAST_MONTH": "Mes pasado",
+      "THIS_QUARTER": "Este trimestre",
+      "THIS_YEAR": "Este año",
+      "CUSTOM_RANGE": "Rango personalizado",
+      "FROM": "Desde",
+      "TO": "Hasta",
+      "APPLY": "Aplicar"
+    },
+    "KPI": {
+      "TOTAL_CONVERSATIONS": "Total conversaciones",
+      "INCOMING_MESSAGES": "Mensajes entrantes",
+      "OUTGOING_MESSAGES": "Mensajes salientes",
+      "TOTAL_MESSAGES": "Total mensajes",
+      "RESOLVED": "Resueltas"
+    },
+    "BREAKDOWN": {
+      "TITLE": "Desglose por canal",
+      "TABLE": {
+        "CHANNEL": "Canal",
+        "CONVERSATIONS": "Conv.",
+        "INCOMING": "Entrantes",
+        "OUTGOING": "Salientes",
+        "RESOLVED": "Resueltas"
+      }
+    },
+    "MATRIX": {
+      "TITLE": "Canal × Etapa del Pipeline",
+      "DESCRIPTION": "Contactos con conversación activa en cada canal y su posición en el pipeline",
+      "EMPTY": "No hay datos cruzados entre canales y pipeline. Para ver esta matriz, los contactos deben tener conversaciones activas y oportunidades vinculadas.",
+      "TOTAL": "Total"
+    },
+    "AGENT_BREAKDOWN": {
+      "TITLE": "Rendimiento por Agente × Canal",
+      "TABLE": {
+        "AGENT": "Agente",
+        "CHANNEL": "Canal",
+        "CONVERSATIONS": "Conv.",
+        "MESSAGES": "Mensajes",
+        "RESOLVED": "Resueltas"
+      }
+    },
+    "TIMESERIES": {
+      "TITLE": "Conversaciones por canal en el tiempo"
+    }
+  },
+  "LIVE_REPORTS": {
+    "TITLE": "Resumen Ejecutivo",
+    "KPI": {
+      "OPEN_CONVERSATIONS": "Conv. Abiertas",
+      "UNATTENDED": "Sin atender",
+      "UNASSIGNED": "Sin asignar",
+      "OPPORTUNITIES": "Oportunidades",
+      "PIPELINE_VALUE": "Valor pipeline",
+      "CLOSE_RATE": "Tasa cierre",
+      "OVERDUE_ACTIONS": "Acc. vencidas",
+      "TEAM_ONLINE": "Equipo online"
+    },
+    "AGENT_TABLE": {
+      "TITLE": "Rendimiento por Vendedor",
+      "LOADING": "Cargando datos de equipo...",
+      "EMPTY": "No hay agentes registrados",
+      "SELLER": "Vendedor",
+      "OPEN_CONV": "Conv. Abiertas",
+      "UNATTENDED": "Sin atender",
+      "OPPORTUNITIES": "Oportunidades",
+      "PIPELINE_VALUE": "Valor Pipeline",
+      "WON": "Ganadas",
+      "ACTIVITIES": "Actividades",
+      "OVERDUE": "Vencidas"
+    },
+    "STATUS_DISTRIBUTION": "Oportunidades por Estatus",
+    "ACTIVITIES": "Actividades",
+    "STAGE_FUNNEL": "Funnel por Etapa"
   }
 }

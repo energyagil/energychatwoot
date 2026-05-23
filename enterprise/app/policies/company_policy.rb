@@ -22,4 +22,12 @@ class CompanyPolicy < ApplicationPolicy
   def destroy?
     @account_user.administrator?
   end
+
+  def contacts?
+    true
+  end
+
+  def stats?
+    true
+  end
 end

@@ -1,6 +1,7 @@
 <script setup>
 import Input from 'dashboard/components-next/input/Input.vue';
 import Icon from 'dashboard/components-next/icon/Icon.vue';
+import Button from 'dashboard/components-next/button/Button.vue';
 import CompanySortMenu from './components/CompanySortMenu.vue';
 
 defineProps({
@@ -11,7 +12,7 @@ defineProps({
   activeOrdering: { type: String, default: '' },
 });
 
-const emit = defineEmits(['search', 'update:sort']);
+const emit = defineEmits(['search', 'update:sort', 'createCompany']);
 </script>
 
 <template>
@@ -19,9 +20,18 @@ const emit = defineEmits(['search', 'update:sort']);
     <div
       class="flex items-start sm:items-center justify-between w-full py-6 gap-2 mx-auto max-w-5xl"
     >
-      <span class="text-heading-1 truncate text-n-slate-12">
-        {{ headerTitle }}
-      </span>
+      <div class="flex items-center gap-3">
+        <span class="text-heading-1 truncate text-n-slate-12">
+          {{ headerTitle }}
+        </span>
+        <Button
+          label="Nueva empresa"
+          icon="i-lucide-plus"
+          color="blue"
+          size="sm"
+          @click="emit('createCompany')"
+        />
+      </div>
       <div class="flex items-center flex-row flex-shrink-0 gap-2">
         <div class="flex items-center">
           <CompanySortMenu

@@ -63,6 +63,39 @@ export default {
     additionalAttributes() {
       return this.contact.additional_attributes || {};
     },
+    customAttributes() {
+      return this.contact.custom_attributes || {};
+    },
+    vehicleDisplay() {
+      const attrs = this.additionalAttributes;
+      const modelo = attrs.vehiculoModelo || attrs.vehiculo_modelo || '';
+      const anio = attrs.vehiculoAnio || attrs.vehiculo_anio || '';
+      if (!modelo) return '';
+      return anio ? `${modelo} (${anio})` : modelo;
+    },
+    placaDisplay() {
+      const attrs = this.additionalAttributes;
+      return attrs.vehiculoPlaca || attrs.vehiculo_placa || '';
+    },
+    litrosDisplay() {
+      const attrs = this.additionalAttributes;
+      const litros = attrs.litrosAcumulados || attrs.litros_acumulados || '';
+      if (!litros) return '';
+      return Number(litros).toLocaleString('es-MX', {
+        maximumFractionDigits: 1,
+      });
+    },
+    estacionDisplay() {
+      const attrs = this.additionalAttributes;
+      return attrs.estacionFavorita || attrs.estacion_favorita || '';
+    },
+    companyName() {
+      return (
+        this.contact.company?.name ||
+        this.additionalAttributes.company_name ||
+        ''
+      );
+    },
     location() {
       const {
         country = '',
@@ -265,7 +298,7 @@ export default {
             :title="$t('CONTACT_PANEL.IDENTIFIER')"
           />
           <ContactInfoRow
-            :value="additionalAttributes.company_name"
+            :value="companyName"
             icon="building-bank"
             emoji="🏢"
             :title="$t('CONTACT_PANEL.COMPANY')"
@@ -286,6 +319,35 @@ export default {
             icon="map"
             emoji="🌍"
             :title="$t('CONTACT_PANEL.LOCATION')"
+          />
+          <!-- Energy B2B: Vehicle & fuel data -->
+          <ContactInfoRow
+            v-if="vehicleDisplay"
+            :value="vehicleDisplay"
+            icon="car"
+            emoji="🚛"
+            :title="$t('CONTACT_PANEL.ENERGY.VEHICLE')"
+          />
+          <ContactInfoRow
+            v-if="placaDisplay"
+            :value="placaDisplay"
+            icon="hashtag"
+            emoji="🔖"
+            :title="$t('CONTACT_PANEL.ENERGY.PLATE')"
+          />
+          <ContactInfoRow
+            v-if="litrosDisplay"
+            :value="`${litrosDisplay} L`"
+            icon="droplet"
+            emoji="⛽"
+            :title="$t('CONTACT_PANEL.ENERGY.ACCUMULATED_LITERS')"
+          />
+          <ContactInfoRow
+            v-if="estacionDisplay"
+            :value="estacionDisplay"
+            icon="location"
+            emoji="📍"
+            :title="$t('CONTACT_PANEL.ENERGY.FAVORITE_STATION')"
           />
           <SocialIcons :social-profiles="socialProfiles" />
         </div>

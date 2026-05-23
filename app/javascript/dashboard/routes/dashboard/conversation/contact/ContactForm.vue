@@ -42,6 +42,11 @@ export default {
       countries: countries,
       companyName: '',
       description: '',
+      postalCode: '',
+      loyaltyGroup: '',
+      vehiculoModelo: '',
+      vehiculoAnio: '',
+      vehiculoSerie: '',
       email: '',
       name: '',
       phoneNumber: '',
@@ -165,6 +170,11 @@ export default {
       this.email = emailAddress || '';
       this.phoneNumber = phoneNumber || '';
       this.companyName = additionalAttributes.company_name || '';
+      this.postalCode = additionalAttributes.postal_code || '';
+      this.loyaltyGroup = additionalAttributes.loyalty_group || '';
+      this.vehiculoModelo = additionalAttributes.vehiculo_modelo || '';
+      this.vehiculoAnio = additionalAttributes.vehiculo_anio || '';
+      this.vehiculoSerie = additionalAttributes.vehiculo_serie || '';
       this.country = {
         id: additionalAttributes.country_code || '',
         name:
@@ -205,6 +215,11 @@ export default {
           ...this.contact.additional_attributes,
           description: this.description,
           company_name: this.companyName,
+          postal_code: this.postalCode,
+          loyalty_group: this.loyaltyGroup,
+          vehiculo_modelo: this.vehiculoModelo,
+          vehiculo_anio: this.vehiculoAnio,
+          vehiculo_serie: this.vehiculoSerie,
           country_code: this.country.id,
           country:
             this.country.name ===
@@ -330,7 +345,7 @@ export default {
         </label>
       </div>
     </div>
-    <div class="w-full">
+    <div v-if="false" class="w-full">
       <label :class="{ error: v$.description.$error }">
         {{ $t('CONTACT_FORM.FORM.BIO.LABEL') }}
         <textarea
@@ -370,6 +385,7 @@ export default {
       </div>
     </div>
     <woot-input
+      v-if="false"
       v-model="companyName"
       class="w-full"
       :label="$t('CONTACT_FORM.FORM.COMPANY_NAME.LABEL')"
@@ -399,26 +415,46 @@ export default {
       :label="$t('CONTACT_FORM.FORM.CITY.LABEL')"
       :placeholder="$t('CONTACT_FORM.FORM.CITY.PLACEHOLDER')"
     />
-
-    <div class="w-full">
-      <label>{{ $t('CONTACTS_PAGE.LIST.TABLE_HEADER.SOCIAL_PROFILES') }}</label>
-      <div
-        v-for="socialProfile in socialProfileKeys"
-        :key="socialProfile.key"
-        class="flex items-stretch w-full mb-4"
-      >
-        <span
-          class="flex items-center h-10 px-2 text-sm border-solid border-y ltr:border-l rtl:border-r ltr:rounded-l-md rtl:rounded-r-md bg-n-solid-3 text-n-slate-11 border-n-weak"
-        >
-          {{ socialProfile.prefixURL }}
-        </span>
-        <input
-          v-model="socialProfileUserNames[socialProfile.key]"
-          class="input-group-field ltr:!rounded-l-none rtl:!rounded-r-none !mb-0"
-          type="text"
-        />
-      </div>
+    <woot-input
+      v-if="true"
+      v-model="postalCode"
+      class="w-full"
+      :label="$t('CONTACT_PANEL.ENERGY.POSTAL_CODE')"
+      :placeholder="$t('CONTACT_PANEL.ENERGY.POSTAL_CODE_PLACEHOLDER')"
+    />
+    <woot-input
+      v-if="true"
+      v-model="loyaltyGroup"
+      class="w-full"
+      :label="$t('CONTACT_PANEL.ENERGY.LOYALTY_GROUP')"
+      :placeholder="$t('CONTACT_PANEL.ENERGY.LOYALTY_GROUP_PLACEHOLDER')"
+    />
+    <div class="w-full mb-2">
+      <label class="mb-0.5 text-sm font-medium text-n-slate-12">{{
+        $t('CONTACT_PANEL.ENERGY.VEHICLE_SECTION')
+      }}</label>
     </div>
+    <div class="flex gap-2 w-full">
+      <woot-input
+        v-model="vehiculoModelo"
+        class="flex-1"
+        :label="$t('CONTACT_PANEL.ENERGY.MODEL')"
+        :placeholder="$t('CONTACT_PANEL.ENERGY.MODEL_PLACEHOLDER')"
+      />
+      <woot-input
+        v-model="vehiculoAnio"
+        class="w-24"
+        :label="$t('CONTACT_PANEL.ENERGY.YEAR')"
+        :placeholder="$t('CONTACT_PANEL.ENERGY.YEAR_PLACEHOLDER')"
+      />
+    </div>
+    <woot-input
+      v-model="vehiculoSerie"
+      class="w-full"
+      :label="$t('CONTACT_PANEL.ENERGY.SERIAL_NUMBER')"
+      :placeholder="$t('CONTACT_PANEL.ENERGY.SERIAL_PLACEHOLDER')"
+    />
+
     <div class="flex flex-row justify-start w-full gap-2 px-0 py-2">
       <NextButton
         type="submit"

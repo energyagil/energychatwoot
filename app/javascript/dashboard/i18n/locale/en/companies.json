@@ -23,6 +23,95 @@
     "CONTACTS_COUNT": "{n} contact | {n} contacts",
     "EMPTY_STATE": {
       "TITLE": "No companies found"
+    },
+    "VIEW_DETAIL": "View detail",
+    "NOT_FOUND": "Company not found",
+    "COLLABORATORS": "Collaborators",
+    "CONTACTS_LABEL": "contacts",
+    "ADD_COLLABORATOR": "Add collaborator",
+    "EDIT": "Edit",
+    "DELETE": "Delete",
+    "CARD": {
+      "VIEW_DETAIL": "View detail"
+    },
+    "CONTACT_FORM": {
+      "TITLE_NEW": "New collaborator",
+      "TITLE_EDIT": "Edit collaborator",
+      "CONFIRM_NEW": "Add collaborator",
+      "CONFIRM_EDIT": "Save changes",
+      "PERSONAL_DATA": "Personal data",
+      "NAME_LABEL": "Name *",
+      "NAME_PLACEHOLDER": "E.g. John Doe",
+      "EMAIL_LABEL": "Email",
+      "EMAIL_PLACEHOLDER": "email@company.com",
+      "PHONE_LABEL": "Phone",
+      "PHONE_PLACEHOLDER": "+1 555 123 4567",
+      "VEHICLE_DATA": "Vehicle data",
+      "MODEL_LABEL": "Model",
+      "MODEL_PLACEHOLDER": "E.g. Freightliner Cascadia",
+      "YEAR_LABEL": "Year",
+      "YEAR_PLACEHOLDER": "E.g. 2023",
+      "PLATE_LABEL": "Plate",
+      "PLATE_PLACEHOLDER": "E.g. ABC-1234",
+      "LITERS_LABEL": "Accumulated liters",
+      "LITERS_PLACEHOLDER": "0",
+      "STATION_LABEL": "Favorite station",
+      "STATION_PLACEHOLDER": "E.g. Energy Gas Station",
+      "SUCCESS_CREATE": "Collaborator added",
+      "SUCCESS_UPDATE": "Collaborator updated",
+      "ERROR_CREATE": "Error adding collaborator",
+      "ERROR_UPDATE": "Error updating collaborator"
+    },
+    "CONTACTS_TABLE": {
+      "NAME": "Name",
+      "PHONE": "Phone",
+      "VEHICLE": "Vehicle",
+      "PLATE": "Plate",
+      "LITERS": "Liters",
+      "FAVORITE_STATION": "Favorite station",
+      "ACTIONS": "Actions",
+      "EDIT_TOOLTIP": "Edit",
+      "DELETE_TOOLTIP": "Delete",
+      "EMPTY": "No collaborators registered",
+      "PAGE_INFO": "Page {current} of {total}",
+      "PREVIOUS": "Previous",
+      "NEXT": "Next"
+    },
+    "DETAIL": {
+      "DELETE_CONFIRM": "Delete {name} from this company?",
+      "DELETE_SUCCESS": "Collaborator deleted",
+      "DELETE_ERROR": "Error deleting collaborator"
+    },
+    "FORM": {
+      "NAME_LABEL": "Name *",
+      "DOMAIN_LABEL": "Domain",
+      "DESCRIPTION_LABEL": "Description",
+      "EDIT_TITLE": "Edit company",
+      "NEW_TITLE": "New company",
+      "SAVE_CHANGES": "Save changes",
+      "CREATE": "Create company",
+      "SUCCESS_UPDATE": "Company updated successfully",
+      "SUCCESS_CREATE": "Company created successfully",
+      "ERROR_UPDATE": "Error updating company",
+      "ERROR_CREATE": "Error creating company"
+    },
+    "STATS": {
+      "TOTAL_LITERS": "Total Liters",
+      "LITERS_ACCUMULATED": "accumulated liters",
+      "VEHICLES": "Vehicles",
+      "UNITS_REGISTERED": "registered units",
+      "PREFERRED_STATION": "Preferred Station",
+      "NO_DATA": "No data",
+      "WHERE_THEY_REFUEL": "where they refuel most",
+      "COLLABORATORS_LABEL": "Collaborators",
+      "REGISTERED": "registered"
+    },
+    "CONFIRM_DELETE": {
+      "TITLE": "Delete company",
+      "DESCRIPTION": "Are you sure you want to delete the company ''{name}''? This action cannot be undone.",
+      "CONFIRM_LABEL": "Delete",
+      "SUCCESS": "Company deleted successfully",
+      "ERROR": "Error deleting company"
     }
   },
   "COMPANIES_LAYOUT": {

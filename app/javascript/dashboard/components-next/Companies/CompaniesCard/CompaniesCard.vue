@@ -34,7 +34,11 @@ const formattedUpdatedAt = computed(() => {
 </script>
 
 <template>
-  <CardLayout layout="row" @click="onClickViewDetails">
+  <CardLayout
+    layout="row"
+    class="cursor-pointer group"
+    @click="onClickViewDetails"
+  >
     <div class="flex items-center justify-start flex-1 gap-4">
       <Avatar
         :username="displayName"
@@ -89,6 +93,18 @@ const formattedUpdatedAt = computed(() => {
             {{ formattedUpdatedAt }}
           </span>
         </div>
+      </div>
+      <!-- View detail indicator -->
+      <div class="flex items-center gap-2 flex-shrink-0 ml-2">
+        <span
+          class="text-xs font-medium text-n-slate-10 opacity-0 group-hover:opacity-100 transition-opacity"
+        >
+          {{ t('COMPANIES.CARD.VIEW_DETAIL') }}
+        </span>
+        <Icon
+          icon="i-lucide-chevron-right"
+          size="size-5 text-n-slate-10 group-hover:text-n-slate-12 transition-colors"
+        />
       </div>
     </div>
   </CardLayout>

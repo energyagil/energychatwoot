@@ -9,7 +9,7 @@ class Api::V1::Accounts::CompaniesController < Api::V1::Accounts::EnterpriseAcco
 
   before_action :check_authorization
   before_action :set_current_page, only: [:index, :search]
-  before_action :fetch_company, only: [:show, :update, :destroy]
+  before_action :fetch_company, only: [:show, :update, :destroy, :contacts, :stats]
 
   def index
     @companies = fetch_companies(resolved_companies)
@@ -41,6 +41,43 @@ class Api::V1::Accounts::CompaniesController < Api::V1::Accounts::EnterpriseAcco
   def destroy
     @company.destroy!
     head :ok
+  end
+
+  def contacts
+    @contacts = @company.contacts
+                        .includes(avatar_attachment: [:blob])
+                        .order(:name)
+                        .page(params[:page] || 1)
+                        .per(RESULTS_PER_PAGE)
+    @contacts_count = @contacts.total_count
+  end
+
+  def stats
+    contacts = @company.contacts
+
+    total_liters = begin
+      contacts.where("additional_attributes->>'litros_acumulados' IS NOT NULL")
+              .sum("(additional_attributes->>'litros_acumulados')::float")
+    rescue StandardError
+      0.0
+    end
+
+    total_vehicles = contacts.where(
+      "additional_attributes->>'vehiculo_modelo' IS NOT NULL AND additional_attributes->>'vehiculo_modelo' != ''"
+    ).count
+
+    station_counts = contacts
+                     .where("additional_attributes->>'estacion_favorita' IS NOT NULL")
+                     .group("additional_attributes->>'estacion_favorita'")
+                     .count
+    most_used_station = station_counts.max_by { |_, c| c }&.first
+
+    render json: {
+      total_liters: total_liters.round(1),
+      total_vehicles: total_vehicles,
+      most_used_station: most_used_station,
+      contacts_count: contacts.count
+    }
   end
 
   private

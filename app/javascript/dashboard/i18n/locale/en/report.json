@@ -646,5 +646,88 @@
     "AVG_REPLY_TIME": "Avg. Customer Waiting Time",
     "RESOLUTION_COUNT": "Resolution Count",
     "CONVERSATIONS": "No. of conversations"
+  },
+  "CHANNEL_REPORTS": {
+    "TITLE": "Channel Report",
+    "SUBTITLE": "Conversations, messages and pipeline by communication channel",
+    "ERROR_LOADING": "Could not load data",
+    "PERIOD": {
+      "ALL_TIME": "All time",
+      "LAST_7_DAYS": "Last 7 days",
+      "LAST_30_DAYS": "Last 30 days",
+      "THIS_MONTH": "This month",
+      "LAST_MONTH": "Last month",
+      "THIS_QUARTER": "This quarter",
+      "THIS_YEAR": "This year",
+      "CUSTOM_RANGE": "Custom range",
+      "FROM": "From",
+      "TO": "To",
+      "APPLY": "Apply"
+    },
+    "KPI": {
+      "TOTAL_CONVERSATIONS": "Total conversations",
+      "INCOMING_MESSAGES": "Incoming messages",
+      "OUTGOING_MESSAGES": "Outgoing messages",
+      "TOTAL_MESSAGES": "Total messages",
+      "RESOLVED": "Resolved"
+    },
+    "BREAKDOWN": {
+      "TITLE": "Breakdown by channel",
+      "TABLE": {
+        "CHANNEL": "Channel",
+        "CONVERSATIONS": "Conv.",
+        "INCOMING": "Incoming",
+        "OUTGOING": "Outgoing",
+        "RESOLVED": "Resolved"
+      }
+    },
+    "MATRIX": {
+      "TITLE": "Channel x Pipeline Stage",
+      "DESCRIPTION": "Contacts with active conversations in each channel and their pipeline position",
+      "EMPTY": "No cross data between channels and pipeline. To see this matrix, contacts must have active conversations and linked opportunities.",
+      "TOTAL": "Total"
+    },
+    "AGENT_BREAKDOWN": {
+      "TITLE": "Performance by Agent x Channel",
+      "TABLE": {
+        "AGENT": "Agent",
+        "CHANNEL": "Channel",
+        "CONVERSATIONS": "Conv.",
+        "MESSAGES": "Messages",
+        "RESOLVED": "Resolved"
+      }
+    },
+    "TIMESERIES": {
+      "TITLE": "Conversations by channel over time"
+    }
+  },
+  "LIVE_REPORTS": {
+    "TITLE": "Executive Summary",
+    "KPI": {
+      "OPEN_CONVERSATIONS": "Open Conv.",
+      "UNATTENDED": "Unattended",
+      "UNASSIGNED": "Unassigned",
+      "OPPORTUNITIES": "Opportunities",
+      "PIPELINE_VALUE": "Pipeline value",
+      "CLOSE_RATE": "Close rate",
+      "OVERDUE_ACTIONS": "Overdue actions",
+      "TEAM_ONLINE": "Team online"
+    },
+    "AGENT_TABLE": {
+      "TITLE": "Performance by Seller",
+      "LOADING": "Loading team data...",
+      "EMPTY": "No agents registered",
+      "SELLER": "Seller",
+      "OPEN_CONV": "Open Conv.",
+      "UNATTENDED": "Unattended",
+      "OPPORTUNITIES": "Opportunities",
+      "PIPELINE_VALUE": "Pipeline Value",
+      "WON": "Won",
+      "ACTIVITIES": "Activities",
+      "OVERDUE": "Overdue"
+    },
+    "STATUS_DISTRIBUTION": "Opportunities by Status",
+    "ACTIVITIES": "Activities",
+    "STAGE_FUNNEL": "Stage Funnel"
   }
 }

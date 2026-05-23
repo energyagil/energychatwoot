@@ -1,5 +1,6 @@
 json.additional_attributes resource.additional_attributes
 json.availability_status resource.availability_status
+json.company_id resource.company_id
 json.email resource.email
 json.id resource.id
 json.name resource.name

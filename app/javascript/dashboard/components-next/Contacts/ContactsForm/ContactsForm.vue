@@ -1,13 +1,13 @@
 <script setup>
-import { computed, reactive, watch } from 'vue';
+import { computed, reactive, watch, onMounted } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { required, email } from '@vuelidate/validators';
 import { useVuelidate } from '@vuelidate/core';
 import { splitName } from '@chatwoot/utils';
 import countries from 'shared/constants/countries.js';
+import { useCompaniesStore } from 'dashboard/stores/companies';
 import Input from 'dashboard/components-next/input/Input.vue';
 import ComboBox from 'dashboard/components-next/combobox/ComboBox.vue';
-import Icon from 'dashboard/components-next/icon/Icon.vue';
 import PhoneNumberInput from 'dashboard/components-next/phonenumberinput/PhoneNumberInput.vue';
 
 const props = defineProps({
@@ -28,6 +28,24 @@ const props = defineProps({
 const emit = defineEmits(['update']);
 
 const { t } = useI18n();
+const companiesStore = useCompaniesStore();
+
+onMounted(async () => {
+  // Fetch companies for the selector (first page, all)
+  try {
+    await companiesStore.get({ page: 1, sort: 'name' });
+  } catch {
+    // Silently fail — companies list may already be loaded
+  }
+});
+
+const companyOptions = computed(() => {
+  const list = companiesStore.getCompaniesList || [];
+  return [
+    { label: t('CONTACT_PANEL.ENERGY.NO_COMPANY'), value: '' },
+    ...list.map(c => ({ label: c.name, value: String(c.id) })),
+  ];
+});
 
 const FORM_CONFIG = {
   FIRST_NAME: { field: 'firstName' },
@@ -36,18 +54,12 @@ const FORM_CONFIG = {
   PHONE_NUMBER: { field: 'phoneNumber' },
   CITY: { field: 'additionalAttributes.city' },
   COUNTRY: { field: 'additionalAttributes.countryCode' },
-  BIO: { field: 'additionalAttributes.description' },
-  COMPANY_NAME: { field: 'additionalAttributes.companyName' },
-};
-
-const SOCIAL_CONFIG = {
-  LINKEDIN: 'i-ri-linkedin-box-fill',
-  FACEBOOK: 'i-ri-facebook-circle-fill',
-  INSTAGRAM: 'i-ri-instagram-line',
-  TELEGRAM: 'i-ri-telegram-fill',
-  TIKTOK: 'i-ri-tiktok-fill',
-  TWITTER: 'i-ri-twitter-x-fill',
-  GITHUB: 'i-ri-github-fill',
+  POSTAL_CODE: { field: 'additionalAttributes.postalCode' },
+  LOYALTY_GROUP: { field: 'additionalAttributes.loyaltyGroup' },
+  VEHICLE_MODEL: { field: 'additionalAttributes.vehiculoModelo' },
+  VEHICLE_YEAR: { field: 'additionalAttributes.vehiculoAnio' },
+  VEHICLE_PLATE: { field: 'additionalAttributes.vehiculoPlaca' },
+  VEHICLE_SERIAL: { field: 'additionalAttributes.vehiculoSerie' },
 };
 
 const defaultState = {
@@ -57,12 +69,19 @@ const defaultState = {
   firstName: '',
   lastName: '',
   phoneNumber: '',
+  companyId: '',
   additionalAttributes: {
     description: '',
     companyName: '',
     countryCode: '',
     country: '',
     city: '',
+    postalCode: '',
+    loyaltyGroup: '',
+    vehiculoModelo: '',
+    vehiculoAnio: '',
+    vehiculoPlaca: '',
+    vehiculoSerie: '',
     socialProfiles: {
       facebook: '',
       github: '',
@@ -96,6 +115,7 @@ const prepareStateBasedOnProps = () => {
     name = '',
     email: emailAddress,
     phoneNumber,
+    companyId: contactCompanyId,
     additionalAttributes = {},
   } = props.contactData || {};
   const { firstName, lastName } = splitName(name || '');
@@ -105,6 +125,12 @@ const prepareStateBasedOnProps = () => {
     countryCode = '',
     country = '',
     city = '',
+    postalCode = '',
+    loyaltyGroup = '',
+    vehiculoModelo = '',
+    vehiculoAnio = '',
+    vehiculoPlaca = '',
+    vehiculoSerie = '',
     socialTelegramUserName = '',
     socialProfiles = {},
   } = additionalAttributes || {};
@@ -119,12 +145,19 @@ const prepareStateBasedOnProps = () => {
     lastName,
     email: emailAddress,
     phoneNumber,
+    companyId: contactCompanyId ? String(contactCompanyId) : '',
     additionalAttributes: {
       description,
       companyName,
       countryCode,
       country,
       city,
+      postalCode,
+      loyaltyGroup,
+      vehiculoModelo,
+      vehiculoAnio,
+      vehiculoPlaca,
+      vehiculoSerie,
       socialProfiles: {
         ...socialProfiles,
         telegram: telegramUsername,
@@ -137,20 +170,21 @@ const countryOptions = computed(() =>
   countries.map(({ name, id }) => ({ label: name, value: id }))
 );
 
+const CUSTOM_PLACEHOLDERS = {
+  POSTAL_CODE: 'Ingrese el código postal',
+  LOYALTY_GROUP: 'Ej. Oro, Plata, Bronce',
+  VEHICLE_MODEL: 'Ej. Nissan Versa, Toyota Hilux',
+  VEHICLE_YEAR: 'Ej. 2022',
+  VEHICLE_PLATE: 'Ej. ABC-1234',
+  VEHICLE_SERIAL: 'Número de serie del vehículo',
+};
+
 const editDetailsForm = computed(() =>
   Object.keys(FORM_CONFIG).map(key => ({
     key,
-    placeholder: t(
-      `CONTACTS_LAYOUT.CARD.EDIT_DETAILS_FORM.FORM.${key}.PLACEHOLDER`
-    ),
-  }))
-);
-
-const socialProfilesForm = computed(() =>
-  Object.entries(SOCIAL_CONFIG).map(([key, icon]) => ({
-    key,
-    placeholder: t(`CONTACTS_LAYOUT.CARD.SOCIAL_MEDIA.FORM.${key}.PLACEHOLDER`),
-    icon,
+    placeholder:
+      CUSTOM_PLACEHOLDERS[key] ||
+      t(`CONTACTS_LAYOUT.CARD.EDIT_DETAILS_FORM.FORM.${key}.PLACEHOLDER`),
   }))
 );
 
@@ -252,6 +286,30 @@ defineExpose({
       <span class="py-1 text-sm font-medium text-n-slate-12">
         {{ t('CONTACTS_LAYOUT.CARD.EDIT_DETAILS_FORM.TITLE') }}
       </span>
+      <!-- Company Selector -->
+      <div class="w-full mb-2">
+        <span class="text-xs font-medium text-n-slate-11 mb-1 block">
+          {{ t('CONTACT_PANEL.ENERGY.COMPANY_LABEL') }}
+        </span>
+        <ComboBox
+          v-model="state.companyId"
+          :options="companyOptions"
+          :placeholder="t('CONTACT_PANEL.ENERGY.COMPANY_PLACEHOLDER')"
+          class="[&>div>button]:h-8"
+          :class="{
+            '[&>div>button]:bg-n-alpha-black2 [&>div>button:not(.focused)]:!outline-transparent':
+              !isDetailsView,
+            '[&>div>button]:!bg-n-alpha-black2': isDetailsView,
+          }"
+          @update:model-value="
+            val => {
+              state.companyId = val;
+              emit('update', state);
+            }
+          "
+        />
+      </div>
+
       <div class="grid w-full grid-cols-1 gap-4 sm:grid-cols-2">
         <template v-for="item in editDetailsForm" :key="item.key">
           <ComboBox
@@ -294,36 +352,6 @@ defineExpose({
             "
           />
         </template>
-      </div>
-    </div>
-    <div class="flex flex-col items-start gap-2">
-      <span class="py-1 text-sm font-medium text-n-slate-12">
-        {{ t('CONTACTS_LAYOUT.CARD.SOCIAL_MEDIA.TITLE') }}
-      </span>
-      <div class="flex flex-wrap gap-2">
-        <div
-          v-for="item in socialProfilesForm"
-          :key="item.key"
-          class="flex items-center h-8 gap-2 px-2 rounded-lg"
-          :class="{
-            'bg-n-alpha-2 dark:bg-n-solid-2': isDetailsView,
-            'bg-n-alpha-2 dark:bg-n-solid-3': !isDetailsView,
-          }"
-        >
-          <Icon
-            :icon="item.icon"
-            class="flex-shrink-0 text-n-slate-11 size-4"
-          />
-          <input
-            v-model="
-              state.additionalAttributes.socialProfiles[item.key.toLowerCase()]
-            "
-            class="w-auto min-w-[100px] text-sm bg-transparent outline-none reset-base text-n-slate-12 dark:text-n-slate-12 placeholder:text-n-slate-10 dark:placeholder:text-n-slate-10"
-            :placeholder="item.placeholder"
-            :size="item.placeholder.length"
-            @input="emit('update', state)"
-          />
-        </div>
       </div>
     </div>
   </div>

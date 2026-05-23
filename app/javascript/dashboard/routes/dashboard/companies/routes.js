@@ -1,12 +1,15 @@
 import { frontendURL } from '../../../helper/URLHelper';
 import CompaniesIndex from './pages/CompaniesIndex.vue';
-import { FEATURE_FLAGS } from '../../../featureFlags';
+import CompanyDetailView from './pages/CompanyDetailView.vue';
 import { INSTALLATION_TYPES } from 'dashboard/constants/installationTypes';
 
 const commonMeta = {
-  featureFlag: FEATURE_FLAGS.COMPANIES,
   permissions: ['administrator', 'agent'],
-  installationTypes: [INSTALLATION_TYPES.CLOUD, INSTALLATION_TYPES.ENTERPRISE],
+  installationTypes: [
+    INSTALLATION_TYPES.CLOUD,
+    INSTALLATION_TYPES.ENTERPRISE,
+    INSTALLATION_TYPES.COMMUNITY,
+  ],
 };
 
 export const routes = [
@@ -22,5 +25,11 @@ export const routes = [
         meta: commonMeta,
       },
     ],
+  },
+  {
+    path: frontendURL('accounts/:accountId/companies/:companyId'),
+    name: 'companies_dashboard_detail',
+    component: CompanyDetailView,
+    meta: commonMeta,
   },
 ];

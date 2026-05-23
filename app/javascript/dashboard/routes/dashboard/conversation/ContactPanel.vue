@@ -36,11 +36,20 @@ const props = defineProps({
 });
 
 const {
+  uiSettings,
   updateUISettings,
-  isContactSidebarItemOpen,
+  isContactSidebarItemOpen: _isItemOpen,
   conversationSidebarItemsOrder,
   toggleSidebarUIState,
 } = useUISettings();
+
+// Default ConversationActions to open so reassignment is visible immediately
+const DEFAULTS_OPEN = ['is_conv_actions_open'];
+const isContactSidebarItemOpen = key => {
+  if (!(key in (uiSettings.value || {})) && DEFAULTS_OPEN.includes(key))
+    return true;
+  return _isItemOpen(key);
+};
 
 const dragging = ref(false);
 const conversationSidebarItems = ref([]);

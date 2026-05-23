@@ -8,6 +8,7 @@ import { useCompaniesStore } from 'dashboard/stores/companies';
 
 import CompaniesListLayout from 'dashboard/components-next/Companies/CompaniesListLayout.vue';
 import CompaniesCard from 'dashboard/components-next/Companies/CompaniesCard/CompaniesCard.vue';
+import CompanyFormDialog from 'dashboard/components-next/Companies/CompanyFormDialog.vue';
 
 const DEFAULT_SORT_FIELD = 'name';
 const DEBOUNCE_DELAY = 300;
@@ -121,6 +122,23 @@ const handleSort = async ({ sort, order }) => {
   fetchCompanies(1, searchValue.value, buildSortAttr());
 };
 
+const createDialogRef = ref(null);
+
+const openCreateDialog = () => {
+  createDialogRef.value?.open();
+};
+
+const onCompanyCreated = () => {
+  fetchCompanies(1, '', sortParam.value);
+};
+
+const handleShowCompany = companyId => {
+  router.push({
+    name: 'companies_dashboard_detail',
+    params: { companyId },
+  });
+};
+
 onMounted(() => {
   searchValue.value = searchQuery.value;
   fetchCompanies();
@@ -140,6 +158,7 @@ onMounted(() => {
     @update:current-page="onPageChange"
     @update:sort="handleSort"
     @search="onSearch"
+    @create-company="openCreateDialog"
   >
     <div v-if="isFetchingList" class="flex items-center justify-center p-8">
       <span class="text-n-slate-11 text-base">{{
@@ -165,7 +184,10 @@ onMounted(() => {
         :description="company.description"
         :avatar-url="company.avatarUrl"
         :updated-at="company.updatedAt"
+        @show-company="handleShowCompany"
       />
     </div>
   </CompaniesListLayout>
+
+  <CompanyFormDialog ref="createDialogRef" @success="onCompanyCreated" />
 </template>

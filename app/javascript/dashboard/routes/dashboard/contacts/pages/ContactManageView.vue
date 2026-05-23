@@ -13,6 +13,8 @@ import ContactNotes from 'dashboard/components-next/Contacts/ContactsSidebar/Con
 import ContactHistory from 'dashboard/components-next/Contacts/ContactsSidebar/ContactHistory.vue';
 import ContactMerge from 'dashboard/components-next/Contacts/ContactsSidebar/ContactMerge.vue';
 import ContactCustomAttributes from 'dashboard/components-next/Contacts/ContactsSidebar/ContactCustomAttributes.vue';
+import ContactFuelHistory from 'dashboard/components-next/Contacts/ContactsSidebar/ContactFuelHistory.vue';
+import ContactRedeemedProducts from 'dashboard/components-next/Contacts/ContactsSidebar/ContactRedeemedProducts.vue';
 
 const store = useStore();
 const route = useRoute();
@@ -43,16 +45,24 @@ const CONTACT_TABS_OPTIONS = [
   { key: 'MERGE', value: 'merge' },
 ];
 
-const tabs = computed(() => {
-  return CONTACT_TABS_OPTIONS.map(tab => ({
-    label: t(`CONTACTS_LAYOUT.SIDEBAR.TABS.${tab.key}`),
-    value: tab.value,
-  }));
-});
+const allTabs = computed(() => [
+  { value: 'attributes', label: t('CONTACT_PANEL.ENERGY.TAB_DATA') },
+  { value: 'history', label: t('CONTACT_PANEL.ENERGY.TAB_CONVERSATIONS') },
+  { value: 'notes', label: t('CONTACT_PANEL.ENERGY.TAB_NOTES') },
+  { value: 'recargas', label: t('CONTACT_PANEL.ENERGY.TAB_REFUELS') },
+  { value: 'canjes', label: t('CONTACT_PANEL.ENERGY.TAB_REDEMPTIONS') },
+]);
 
-const activeTabIndex = computed(() => {
-  return CONTACT_TABS_OPTIONS.findIndex(v => v.value === activeTab.value);
-});
+const tabs = computed(() =>
+  allTabs.value.map(tab => ({
+    label: tab.label,
+    value: tab.value,
+  }))
+);
+
+const activeTabIndex = computed(() =>
+  allTabs.value.findIndex(v => v.value === activeTab.value)
+);
 
 const goToContactsList = () => {
   if (window.history.state?.back || window.history.length > 1) {
@@ -150,11 +160,11 @@ onMounted(() => {
         @go-to-contacts-list="goToContactsList"
       />
       <template #sidebar>
-        <div class="px-6">
+        <div class="px-4">
           <TabBar
             :tabs="tabs"
             :initial-active-tab="activeTabIndex"
-            class="w-full [&>button]:w-full bg-n-alpha-black2"
+            class="w-full [&>button]:flex-1 [&>button]:px-2 bg-n-alpha-black2"
             @tab-changed="handleTabChange"
           />
         </div>
@@ -171,6 +181,8 @@ onMounted(() => {
           />
           <ContactNotes v-if="activeTab === 'notes'" />
           <ContactHistory v-if="activeTab === 'history'" />
+          <ContactFuelHistory v-if="activeTab === 'recargas'" />
+          <ContactRedeemedProducts v-if="activeTab === 'canjes'" />
           <ContactMerge
             v-if="activeTab === 'merge'"
             ref="contactMergeRef"

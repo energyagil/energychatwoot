@@ -94,7 +94,8 @@ export default {
       }
 
       const { is_contact_sidebar_open: isContactSidebarOpen } = this.uiSettings;
-      return isContactSidebarOpen;
+      // Default to open if user hasn't explicitly toggled it
+      return isContactSidebarOpen !== false;
     },
   },
   watch: {

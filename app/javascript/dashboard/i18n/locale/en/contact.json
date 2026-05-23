@@ -57,6 +57,46 @@
       "CONTACT_LABELS": "Contact Labels",
       "PREVIOUS_CONVERSATIONS": "Previous Conversations",
       "NO_RECORDS_FOUND": "No attributes found"
+    },
+    "ENERGY": {
+      "VEHICLE": "Vehicle",
+      "PLATE": "Plate",
+      "ACCUMULATED_LITERS": "Accumulated liters",
+      "FAVORITE_STATION": "Favorite station",
+      "VEHICLE_SECTION": "Vehicle",
+      "MODEL": "Model",
+      "YEAR": "Year",
+      "SERIAL_NUMBER": "Serial Number",
+      "MODEL_PLACEHOLDER": "e.g. Nissan Versa",
+      "YEAR_PLACEHOLDER": "2022",
+      "SERIAL_PLACEHOLDER": "Vehicle serial number",
+      "POSTAL_CODE": "Postal Code",
+      "POSTAL_CODE_PLACEHOLDER": "Enter postal code",
+      "LOYALTY_GROUP": "Loyalty Group",
+      "LOYALTY_GROUP_PLACEHOLDER": "e.g. Gold, Silver, Bronze",
+      "TAB_DATA": "Data",
+      "TAB_CONVERSATIONS": "Conv.",
+      "TAB_NOTES": "Notes",
+      "TAB_REFUELS": "Refuels",
+      "TAB_REDEMPTIONS": "Redemptions",
+      "LAST_REFUEL": "Last refuel:",
+      "PTS_SUFFIX": "pts",
+      "COMPANY_LABEL": "Company",
+      "COMPANY_PLACEHOLDER": "Select company",
+      "NO_COMPANY": "No company"
+    },
+    "FUEL_HISTORY": {
+      "LITERS_ACCUMULATED": "Accumulated liters",
+      "TOTAL_SPENT": "Total spent",
+      "LITER_SUFFIX": "L",
+      "PER_LITER_SUFFIX": "/L",
+      "EMPTY": "No refuel history"
+    },
+    "REDEEMED_PRODUCTS": {
+      "PRODUCTS_REDEEMED": "Redeemed products",
+      "POINTS_USED": "Points used",
+      "PTS_SUFFIX": "pts",
+      "EMPTY": "No redeemed products"
     }
   },
   "EDIT_CONTACT": {

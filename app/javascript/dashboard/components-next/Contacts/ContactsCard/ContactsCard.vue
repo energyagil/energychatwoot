@@ -35,6 +35,22 @@ const emit = defineEmits([
 
 const { t } = useI18n();
 
+const puntosDisponibles = computed(() => {
+  const pts = props.additionalAttributes?.puntosDisponibles;
+  return pts != null ? Number(pts).toLocaleString('es-MX') : null;
+});
+
+const ultimaRecarga = computed(() => {
+  const fecha = props.additionalAttributes?.ultimaRecarga;
+  if (!fecha) return null;
+  const d = new Date(fecha + 'T12:00:00');
+  return d.toLocaleDateString('es-MX', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  });
+});
+
 const contactsFormRef = ref(null);
 
 const getInitialContactData = () => ({
@@ -189,6 +205,32 @@ const handleAvatarHover = isHovered => {
               size="xs"
               @click="onClickViewDetails"
             />
+          </div>
+          <!-- Energy: Puntos y Última recarga -->
+          <div
+            v-if="puntosDisponibles || ultimaRecarga"
+            class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-0.5"
+          >
+            <span
+              v-if="puntosDisponibles"
+              class="inline-flex items-center gap-1 text-xs font-medium text-amber-500"
+            >
+              <span class="i-lucide-trophy size-3.5" />
+              {{ puntosDisponibles }}
+              {{ $t('CONTACT_PANEL.ENERGY.PTS_SUFFIX') }}
+            </span>
+            <div
+              v-if="puntosDisponibles && ultimaRecarga"
+              class="w-px h-3 bg-n-slate-6"
+            />
+            <span
+              v-if="ultimaRecarga"
+              class="inline-flex items-center gap-1 text-xs text-n-slate-11"
+            >
+              <span class="i-lucide-fuel size-3.5" />
+              {{ $t('CONTACT_PANEL.ENERGY.LAST_REFUEL') }}
+              {{ ultimaRecarga }}
+            </span>
           </div>
         </div>
       </div>

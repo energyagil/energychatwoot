@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_04_10_092753) do
+ActiveRecord::Schema[7.1].define(version: 2026_05_19_184208) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -381,11 +381,11 @@ ActiveRecord::Schema[7.1].define(version: 2026_04_10_092753) do
     t.integer "sync_status"
     t.datetime "last_synced_at"
     t.datetime "last_sync_attempted_at"
+    t.index ["account_id", "sync_status"], name: "index_captain_documents_on_account_id_and_sync_status"
     t.index ["account_id"], name: "index_captain_documents_on_account_id"
     t.index ["assistant_id", "external_link"], name: "index_captain_documents_on_assistant_id_and_external_link", unique: true
     t.index ["assistant_id"], name: "index_captain_documents_on_assistant_id"
     t.index ["status"], name: "index_captain_documents_on_status"
-    t.index ["account_id", "sync_status"], name: "index_captain_documents_on_account_id_and_sync_status"
   end
 
   create_table "captain_inboxes", force: :cascade do |t|
@@ -1079,6 +1079,79 @@ ActiveRecord::Schema[7.1].define(version: 2026_04_10_092753) do
     t.index ["user_id"], name: "index_notifications_on_user_id"
   end
 
+  create_table "pipeline_activities", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "pipeline_opportunity_id", null: false
+    t.bigint "user_id", null: false
+    t.integer "activity_type", null: false
+    t.text "note"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_pipeline_activities_on_account_id"
+    t.index ["activity_type"], name: "index_pipeline_activities_on_activity_type"
+    t.index ["pipeline_opportunity_id"], name: "index_pipeline_activities_on_pipeline_opportunity_id"
+    t.index ["user_id"], name: "index_pipeline_activities_on_user_id"
+  end
+
+  create_table "pipeline_notes", force: :cascade do |t|
+    t.bigint "pipeline_opportunity_id", null: false
+    t.bigint "user_id", null: false
+    t.text "content", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["pipeline_opportunity_id"], name: "index_pipeline_notes_on_pipeline_opportunity_id"
+    t.index ["user_id"], name: "index_pipeline_notes_on_user_id"
+  end
+
+  create_table "pipeline_opportunities", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "pipeline_id", null: false
+    t.bigint "pipeline_stage_id", null: false
+    t.bigint "contact_id"
+    t.bigint "company_id"
+    t.bigint "assignee_id"
+    t.string "name", null: false
+    t.decimal "value", precision: 15, scale: 2, default: "0.0"
+    t.integer "position", default: 0, null: false
+    t.jsonb "custom_attributes", default: {}
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer "status", default: 1, null: false
+    t.integer "priority", default: 1, null: false
+    t.string "next_action"
+    t.date "next_action_date"
+    t.index ["account_id"], name: "index_pipeline_opportunities_on_account_id"
+    t.index ["assignee_id"], name: "index_pipeline_opportunities_on_assignee_id"
+    t.index ["company_id"], name: "index_pipeline_opportunities_on_company_id"
+    t.index ["contact_id"], name: "index_pipeline_opportunities_on_contact_id"
+    t.index ["next_action_date"], name: "index_pipeline_opportunities_on_next_action_date"
+    t.index ["pipeline_id"], name: "index_pipeline_opportunities_on_pipeline_id"
+    t.index ["pipeline_stage_id", "position"], name: "index_pipeline_opportunities_on_pipeline_stage_id_and_position"
+    t.index ["pipeline_stage_id"], name: "index_pipeline_opportunities_on_pipeline_stage_id"
+    t.index ["priority"], name: "index_pipeline_opportunities_on_priority"
+    t.index ["status"], name: "index_pipeline_opportunities_on_status"
+  end
+
+  create_table "pipeline_stages", force: :cascade do |t|
+    t.bigint "pipeline_id", null: false
+    t.string "name", null: false
+    t.integer "position", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["pipeline_id", "position"], name: "index_pipeline_stages_on_pipeline_id_and_position"
+    t.index ["pipeline_id"], name: "index_pipeline_stages_on_pipeline_id"
+  end
+
+  create_table "pipelines", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "name", null: false
+    t.text "description"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "name"], name: "index_pipelines_on_account_id_and_name", unique: true
+    t.index ["account_id"], name: "index_pipelines_on_account_id"
+  end
+
   create_table "platform_app_permissibles", force: :cascade do |t|
     t.bigint "platform_app_id", null: false
     t.string "permissible_type", null: false
@@ -1320,6 +1393,19 @@ ActiveRecord::Schema[7.1].define(version: 2026_04_10_092753) do
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "inboxes", "portals"
+  add_foreign_key "pipeline_activities", "accounts"
+  add_foreign_key "pipeline_activities", "pipeline_opportunities"
+  add_foreign_key "pipeline_activities", "users"
+  add_foreign_key "pipeline_notes", "pipeline_opportunities"
+  add_foreign_key "pipeline_notes", "users"
+  add_foreign_key "pipeline_opportunities", "accounts"
+  add_foreign_key "pipeline_opportunities", "companies"
+  add_foreign_key "pipeline_opportunities", "contacts"
+  add_foreign_key "pipeline_opportunities", "pipeline_stages"
+  add_foreign_key "pipeline_opportunities", "pipelines"
+  add_foreign_key "pipeline_opportunities", "users", column: "assignee_id"
+  add_foreign_key "pipeline_stages", "pipelines"
+  add_foreign_key "pipelines", "accounts"
   create_trigger("accounts_after_insert_row_tr", :generated => true, :compatibility => 1).
       on("accounts").
       after(:insert).

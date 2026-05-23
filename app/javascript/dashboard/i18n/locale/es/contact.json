@@ -57,6 +57,46 @@
       "CONTACT_LABELS": "Etiqueta de Contacto",
       "PREVIOUS_CONVERSATIONS": "Conversaciones anteriores",
       "NO_RECORDS_FOUND": "No se encontraron atributos"
+    },
+    "ENERGY": {
+      "VEHICLE": "Vehículo",
+      "PLATE": "Placa",
+      "ACCUMULATED_LITERS": "Litros acumulados",
+      "FAVORITE_STATION": "Estación favorita",
+      "VEHICLE_SECTION": "Vehículo",
+      "MODEL": "Modelo",
+      "YEAR": "Año",
+      "SERIAL_NUMBER": "No. de Serie",
+      "MODEL_PLACEHOLDER": "Ej. Nissan Versa",
+      "YEAR_PLACEHOLDER": "2022",
+      "SERIAL_PLACEHOLDER": "Número de serie del vehículo",
+      "POSTAL_CODE": "Código Postal",
+      "POSTAL_CODE_PLACEHOLDER": "Ingrese el código postal",
+      "LOYALTY_GROUP": "Grupo de Lealtad",
+      "LOYALTY_GROUP_PLACEHOLDER": "Ej. Oro, Plata, Bronce",
+      "TAB_DATA": "Datos",
+      "TAB_CONVERSATIONS": "Convers.",
+      "TAB_NOTES": "Notas",
+      "TAB_REFUELS": "Recargas",
+      "TAB_REDEMPTIONS": "Canjes",
+      "LAST_REFUEL": "Última recarga:",
+      "PTS_SUFFIX": "pts",
+      "COMPANY_LABEL": "Empresa",
+      "COMPANY_PLACEHOLDER": "Seleccionar empresa",
+      "NO_COMPANY": "Sin empresa"
+    },
+    "FUEL_HISTORY": {
+      "LITERS_ACCUMULATED": "Litros acumulados",
+      "TOTAL_SPENT": "Total gastado",
+      "LITER_SUFFIX": "L",
+      "PER_LITER_SUFFIX": "/L",
+      "EMPTY": "Sin historial de recargas"
+    },
+    "REDEEMED_PRODUCTS": {
+      "PRODUCTS_REDEEMED": "Productos canjeados",
+      "POINTS_USED": "Puntos utilizados",
+      "PTS_SUFFIX": "pts",
+      "EMPTY": "Sin productos canjeados"
     }
   },
   "EDIT_CONTACT": {
