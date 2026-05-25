@@ -366,6 +366,31 @@ export const actions = {
     );
     return response.data;
   },
+  getWhatsAppTemplatesList: async (_, { inboxId, filters }) => {
+    const response = await InboxesAPI.getWhatsAppTemplatesList(
+      inboxId,
+      filters
+    );
+    return response.data;
+  },
+  createWhatsAppTemplate: async (_, { inboxId, template }) => {
+    const response = await InboxesAPI.createWhatsAppTemplate(inboxId, template);
+    return response.data;
+  },
+  deleteWhatsAppTemplate: async (_, { inboxId, templateName }) => {
+    const response = await InboxesAPI.deleteWhatsAppTemplate(
+      inboxId,
+      templateName
+    );
+    return response.data;
+  },
+  getWhatsAppTemplateStatus: async (_, { inboxId, templateName }) => {
+    const response = await InboxesAPI.getWhatsAppTemplateStatus(
+      inboxId,
+      templateName
+    );
+    return response.data;
+  },
   resetSecret: async ({ commit }, inboxId) => {
     try {
       const response = await InboxesAPI.resetSecret(inboxId);

@@ -49,6 +49,30 @@ class Inboxes extends CacheEnabledApiClient {
     });
   }
 
+  getWhatsAppTemplatesList(inboxId, filters = {}) {
+    return axios.get(`${this.url}/${inboxId}/whatsapp_templates`, {
+      params: filters,
+    });
+  }
+
+  createWhatsAppTemplate(inboxId, template) {
+    return axios.post(`${this.url}/${inboxId}/whatsapp_templates`, {
+      template,
+    });
+  }
+
+  deleteWhatsAppTemplate(inboxId, templateName) {
+    return axios.delete(
+      `${this.url}/${inboxId}/whatsapp_templates/${templateName}`
+    );
+  }
+
+  getWhatsAppTemplateStatus(inboxId, templateName) {
+    return axios.get(
+      `${this.url}/${inboxId}/whatsapp_templates/${templateName}/status`
+    );
+  }
+
   resetSecret(inboxId) {
     return axios.post(`${this.url}/${inboxId}/reset_secret`);
   }

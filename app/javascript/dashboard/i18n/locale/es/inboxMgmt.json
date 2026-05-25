@@ -636,7 +636,8 @@
       "WIDGET_BUILDER": "Constructor de Widget",
       "BOT_CONFIGURATION": "Configuración del bot",
       "ACCOUNT_HEALTH": "Account Health",
-      "CSAT": "Encuestas de Satisfacción"
+      "CSAT": "Encuestas de Satisfacción",
+      "WHATSAPP_TEMPLATES": "Plantillas"
     },
     "CHANNEL_PREFERENCES": "Channel Preferences",
     "WIDGET_FEATURES": "Widget features",
@@ -1138,6 +1139,102 @@
       "OTHER_PROVIDERS": {
         "TITLE": "Otros proveedores",
         "DESCRIPTION": "Connect with Other Providers"
+      }
+    },
+    "WHATSAPP_TEMPLATE_MGMT": {
+      "TITLE": "Plantillas de WhatsApp",
+      "DESCRIPTION": "Crea y administra plantillas de mensajes de WhatsApp para tu bandeja. Las plantillas deben ser aprobadas por Meta antes de usarse.",
+      "CREATE_BUTTON": "Crear Plantilla",
+      "SYNC_BUTTON": "Sincronizar Plantillas",
+      "SYNC_SUCCESS": "Plantillas sincronizadas exitosamente",
+      "EMPTY_STATE": "No se encontraron plantillas. Crea tu primera plantilla o sincroniza desde WhatsApp.",
+      "TABLE": {
+        "NAME": "Nombre",
+        "CATEGORY": "Categoria",
+        "LANGUAGE": "Idioma",
+        "STATUS": "Estado",
+        "ACTIONS": "Acciones"
+      },
+      "FILTERS": {
+        "STATUS_ALL": "Todos los estados",
+        "STATUS_APPROVED": "Aprobadas",
+        "STATUS_PENDING": "Pendientes",
+        "STATUS_REJECTED": "Rechazadas",
+        "CATEGORY_ALL": "Todas las categorias",
+        "SEARCH_PLACEHOLDER": "Buscar plantillas..."
+      },
+      "STATUS": {
+        "APPROVED": "Aprobada",
+        "PENDING": "Pendiente",
+        "REJECTED": "Rechazada"
+      },
+      "CREATE_FORM": {
+        "TITLE": "Crear Plantilla de WhatsApp",
+        "NAME": {
+          "LABEL": "Nombre de la Plantilla",
+          "PLACEHOLDER": "ej. actualizacion_pedido",
+          "HELP": "Solo letras minusculas, numeros y guiones bajos. Debe empezar con una letra.",
+          "ERROR": "Nombre de plantilla invalido. Usa solo letras minusculas, numeros y guiones bajos."
+        },
+        "CATEGORY": {
+          "LABEL": "Categoria",
+          "UTILITY": "Utilidad",
+          "MARKETING": "Marketing"
+        },
+        "LANGUAGE": {
+          "LABEL": "Idioma"
+        },
+        "HEADER": {
+          "LABEL": "Encabezado (opcional)",
+          "FORMAT": "Formato del encabezado",
+          "NONE": "Ninguno",
+          "TEXT": "Texto",
+          "IMAGE": "Imagen",
+          "VIDEO": "Video",
+          "DOCUMENT": "Documento",
+          "TEXT_PLACEHOLDER": "Ingresa el texto del encabezado",
+          "EXAMPLE_PLACEHOLDER": "Valor de ejemplo para la variable",
+          "MEDIA_URL_PLACEHOLDER": "Ingresa la URL del medio de ejemplo"
+        },
+        "BODY": {
+          "LABEL": "Cuerpo",
+          "PLACEHOLDER": "Ingresa el texto del cuerpo. Usa {{1}}, {{2}} para variables.",
+          "ADD_VARIABLE": "Agregar Variable",
+          "EXAMPLES_LABEL": "Ejemplos de Variables",
+          "EXAMPLE_PLACEHOLDER": "Ejemplo para {{%{variable}}}"
+        },
+        "FOOTER": {
+          "LABEL": "Pie de pagina (opcional)",
+          "PLACEHOLDER": "Ingresa el texto del pie de pagina (max 60 caracteres)"
+        },
+        "BUTTONS": {
+          "LABEL": "Botones (opcional)",
+          "ADD_BUTTON": "Agregar Boton",
+          "MAX_REACHED": "Maximo 3 botones permitidos",
+          "TYPE": "Tipo de Boton",
+          "QUICK_REPLY": "Respuesta Rapida",
+          "URL": "URL",
+          "PHONE_NUMBER": "Numero de Telefono",
+          "TEXT_PLACEHOLDER": "Texto del boton",
+          "URL_PLACEHOLDER": "https://ejemplo.com/{{1}}",
+          "PHONE_PLACEHOLDER": "+521234567890",
+          "EXAMPLE_PLACEHOLDER": "URL de ejemplo"
+        },
+        "SUBMIT": "Crear Plantilla",
+        "CANCEL": "Cancelar",
+        "SUCCESS": "Plantilla creada exitosamente. Sera revisada por Meta.",
+        "ERROR": "Error al crear la plantilla"
+      },
+      "DELETE": {
+        "TITLE": "Eliminar Plantilla",
+        "CONFIRM": "Estas seguro de que deseas eliminar la plantilla \"%{name}\"? Esta accion no se puede deshacer.",
+        "SUCCESS": "Plantilla eliminada exitosamente",
+        "ERROR": "Error al eliminar la plantilla"
+      },
+      "STATUS_CHECK": {
+        "BUTTON": "Ver Estado",
+        "SUCCESS": "Estado de la plantilla actualizado",
+        "ERROR": "Error al verificar el estado de la plantilla"
       }
     },
     "CHANNELS": {

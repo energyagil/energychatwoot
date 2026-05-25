@@ -204,6 +204,8 @@ Rails.application.routes.draw do
               end
             end
           end
+          resource :b2c_dashboard, only: [:show], controller: 'b2c_dashboard'
+
           resources :contacts, only: [:index, :show, :update, :create, :destroy] do
             collection do
               get :active
@@ -261,6 +263,11 @@ Rails.application.routes.draw do
 
             resource :csat_template, only: [:show, :create], controller: 'inbox_csat_templates' do
               post :analyze, on: :collection
+            end
+
+            resources :whatsapp_templates, only: [:index, :create, :destroy],
+                      controller: 'inbox_whatsapp_templates', param: :template_name do
+              get :status, on: :member
             end
           end
 

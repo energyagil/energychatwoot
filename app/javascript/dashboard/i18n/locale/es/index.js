@@ -9,6 +9,7 @@ import campaign from './campaign.json';
 import cannedMgmt from './cannedMgmt.json';
 import chatlist from './chatlist.json';
 import companies from './companies.json';
+import b2cDashboard from './b2cDashboard.json';
 import pipelines from './pipelines.json';
 import components from './components.json';
 import contact from './contact.json';
@@ -50,6 +51,7 @@ export default {
   ...cannedMgmt,
   ...chatlist,
   ...companies,
+  ...b2cDashboard,
   ...pipelines,
   ...components,
   ...contact,

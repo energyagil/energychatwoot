@@ -636,7 +636,8 @@
       "WIDGET_BUILDER": "Widget Builder",
       "BOT_CONFIGURATION": "Bot Configuration",
       "ACCOUNT_HEALTH": "Account Health",
-      "CSAT": "CSAT"
+      "CSAT": "CSAT",
+      "WHATSAPP_TEMPLATES": "Templates"
     },
     "CHANNEL_PREFERENCES": "Channel Preferences",
     "WIDGET_FEATURES": "Widget features",
@@ -1139,6 +1140,102 @@
       "OTHER_PROVIDERS": {
         "TITLE": "Other Providers",
         "DESCRIPTION": "Connect with Other Providers"
+      }
+    },
+    "WHATSAPP_TEMPLATE_MGMT": {
+      "TITLE": "WhatsApp Templates",
+      "DESCRIPTION": "Create and manage WhatsApp message templates for your inbox. Templates must be approved by Meta before use.",
+      "CREATE_BUTTON": "Create Template",
+      "SYNC_BUTTON": "Sync Templates",
+      "SYNC_SUCCESS": "Templates synced successfully",
+      "EMPTY_STATE": "No templates found. Create your first template or sync from WhatsApp.",
+      "TABLE": {
+        "NAME": "Name",
+        "CATEGORY": "Category",
+        "LANGUAGE": "Language",
+        "STATUS": "Status",
+        "ACTIONS": "Actions"
+      },
+      "FILTERS": {
+        "STATUS_ALL": "All Statuses",
+        "STATUS_APPROVED": "Approved",
+        "STATUS_PENDING": "Pending",
+        "STATUS_REJECTED": "Rejected",
+        "CATEGORY_ALL": "All Categories",
+        "SEARCH_PLACEHOLDER": "Search templates..."
+      },
+      "STATUS": {
+        "APPROVED": "Approved",
+        "PENDING": "Pending",
+        "REJECTED": "Rejected"
+      },
+      "CREATE_FORM": {
+        "TITLE": "Create WhatsApp Template",
+        "NAME": {
+          "LABEL": "Template Name",
+          "PLACEHOLDER": "e.g. order_update",
+          "HELP": "Only lowercase letters, numbers and underscores. Must start with a letter.",
+          "ERROR": "Invalid template name. Use only lowercase letters, numbers and underscores."
+        },
+        "CATEGORY": {
+          "LABEL": "Category",
+          "UTILITY": "Utility",
+          "MARKETING": "Marketing"
+        },
+        "LANGUAGE": {
+          "LABEL": "Language"
+        },
+        "HEADER": {
+          "LABEL": "Header (optional)",
+          "FORMAT": "Header Format",
+          "NONE": "None",
+          "TEXT": "Text",
+          "IMAGE": "Image",
+          "VIDEO": "Video",
+          "DOCUMENT": "Document",
+          "TEXT_PLACEHOLDER": "Enter header text",
+          "EXAMPLE_PLACEHOLDER": "Example value for variable",
+          "MEDIA_URL_PLACEHOLDER": "Enter media URL for example"
+        },
+        "BODY": {
+          "LABEL": "Body",
+          "PLACEHOLDER": "Enter template body text. Use {{1}}, {{2}} for variables.",
+          "ADD_VARIABLE": "Add Variable",
+          "EXAMPLES_LABEL": "Variable Examples",
+          "EXAMPLE_PLACEHOLDER": "Example for {{%{variable}}}"
+        },
+        "FOOTER": {
+          "LABEL": "Footer (optional)",
+          "PLACEHOLDER": "Enter footer text (max 60 characters)"
+        },
+        "BUTTONS": {
+          "LABEL": "Buttons (optional)",
+          "ADD_BUTTON": "Add Button",
+          "MAX_REACHED": "Maximum 3 buttons allowed",
+          "TYPE": "Button Type",
+          "QUICK_REPLY": "Quick Reply",
+          "URL": "URL",
+          "PHONE_NUMBER": "Phone Number",
+          "TEXT_PLACEHOLDER": "Button text",
+          "URL_PLACEHOLDER": "https://example.com/{{1}}",
+          "PHONE_PLACEHOLDER": "+1234567890",
+          "EXAMPLE_PLACEHOLDER": "Example URL"
+        },
+        "SUBMIT": "Create Template",
+        "CANCEL": "Cancel",
+        "SUCCESS": "Template created successfully. It will be reviewed by Meta.",
+        "ERROR": "Failed to create template"
+      },
+      "DELETE": {
+        "TITLE": "Delete Template",
+        "CONFIRM": "Are you sure you want to delete the template \"%{name}\"? This action cannot be undone.",
+        "SUCCESS": "Template deleted successfully",
+        "ERROR": "Failed to delete template"
+      },
+      "STATUS_CHECK": {
+        "BUTTON": "Check Status",
+        "SUCCESS": "Template status updated",
+        "ERROR": "Failed to check template status"
       }
     },
     "CHANNELS": {

@@ -1,0 +1,87 @@
+{
+  "B2C_DASHBOARD": {
+    "HEADER": {
+      "TITLE": "Commercial Intelligence",
+      "SUBTITLE": "Operations + Loyalty + Customers"
+    },
+    "PERIODS": {
+      "LAST_30_DAYS": "Last 30 days",
+      "LAST_7_DAYS": "Last 7 days",
+      "THIS_MONTH": "This month",
+      "LAST_MONTH": "Last month",
+      "THIS_QUARTER": "This quarter",
+      "THIS_YEAR": "This year",
+      "ALL_TIME": "All time",
+      "CUSTOM": "Custom"
+    },
+    "FILTERS": {
+      "ALL_STATIONS": "All stations",
+      "CUSTOM_RANGE": "Custom range",
+      "FROM": "From",
+      "TO": "To",
+      "APPLY": "Apply"
+    },
+    "OPERATIONS": {
+      "TITLE": "Operations",
+      "PERIOD_LITERS": "Period liters",
+      "TOTAL_SALES": "Total sales",
+      "TOTAL_REFILLS": "Total refills",
+      "AVG_TICKET": "Average ticket",
+      "ACTIVE_STATIONS": "Active stations",
+      "VOLUME_BY_STATION": "Volume by station",
+      "FUEL_MIX": "Fuel mix",
+      "AVG_PRICE_PER_LITER": "Average price / liter",
+      "PAYMENT_METHOD": "Payment method",
+      "LITERS_UNIT": "{value} L",
+      "REFILLS_UNIT": "{value} ref.",
+      "PERCENT": "{value}%",
+      "PRICE": "${value}"
+    },
+    "LOYALTY": {
+      "TITLE": "Loyalty Program",
+      "REGISTERED_CLIENTS": "Registered clients",
+      "POINTS_ISSUED": "Points issued",
+      "POINTS_REDEEMED": "Points redeemed",
+      "PERIOD_REDEMPTIONS": "Period redemptions",
+      "REDEMPTION_RATE": "Redemption rate",
+      "CLIENTS_BY_TIER": "Clients by tier",
+      "SEGMENTATION": "Segmentation",
+      "CONTACTABILITY": "Contactability",
+      "WHATSAPP_OPTIN": "WhatsApp opt-in",
+      "WITH_EMAIL": "With email",
+      "WITH_PHONE": "With phone",
+      "TOP_REDEEMED_PRODUCTS": "Top redeemed products",
+      "REDEMPTIONS_COUNT": "{count} redemptions",
+      "PERCENT_PARENS": "({value}%)",
+      "RANK": "{value}."
+    },
+    "GEOGRAPHY": {
+      "TITLE": "Geography & Reach",
+      "CLIENTS_BY_POSTAL": "Clients by postal code",
+      "POSTAL_CODES_WITH_CLIENTS": "{count} postal codes with clients",
+      "FAVORITE_STATION": "Clients' favorite station"
+    },
+    "RETENTION": {
+      "TITLE": "Retention & Behavior",
+      "CLIENT_ACTIVITY": "Client activity",
+      "ACTIVE": "Active (< 30 days)",
+      "WARM": "Warm (30-60 days)",
+      "COLD": "Cold (60-90 days)",
+      "INACTIVE": "Inactive (90+ days)",
+      "NEW_THIS_MONTH": "New this month",
+      "PLUS_COUNT": "+{count}",
+      "VALUE_BY_TIER": "Value by loyalty tier",
+      "CLIENTS_COUNT": "({count} clients)",
+      "ACCUMULATED_LITERS": "Accum. liters",
+      "AVG_REFILLS": "Avg. refills",
+      "AVG_TICKET": "Avg. ticket"
+    },
+    "TRENDS": {
+      "TITLE": "Trends",
+      "WEEKLY_VOLUME": "Weekly volume (liters)"
+    },
+    "ERROR": {
+      "LOAD_FAILED": "Could not load dashboard data."
+    }
+  }
+}

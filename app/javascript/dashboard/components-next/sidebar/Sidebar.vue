@@ -349,23 +349,28 @@ const menuItems = computed(() => {
         },
       ],
     },
-    {
-      name: 'Companies',
-      label: t('SIDEBAR.COMPANIES'),
-      icon: 'i-lucide-building-2',
-      children: [
-        {
-          name: 'All Companies',
-          label: t('SIDEBAR.ALL_COMPANIES'),
-          to: accountScopedRoute(
-            'companies_dashboard_index',
-            {},
-            { page: 1, search: undefined }
-          ),
-          activeOn: ['companies_dashboard_index'],
-        },
-      ],
-    },
+    // Companies: hidden for B2C accounts (Account 2)
+    ...([2].includes(Number(accountId.value))
+      ? []
+      : [
+          {
+            name: 'Companies',
+            label: t('SIDEBAR.COMPANIES'),
+            icon: 'i-lucide-building-2',
+            children: [
+              {
+                name: 'All Companies',
+                label: t('SIDEBAR.ALL_COMPANIES'),
+                to: accountScopedRoute(
+                  'companies_dashboard_index',
+                  {},
+                  { page: 1, search: undefined }
+                ),
+                activeOn: ['companies_dashboard_index'],
+              },
+            ],
+          },
+        ]),
     {
       name: 'Pipelines',
       label: 'Pipelines',
@@ -373,35 +378,51 @@ const menuItems = computed(() => {
       to: accountScopedRoute('pipelines_dashboard_index'),
       activeOn: ['pipelines_dashboard_index', 'pipelines_board_view'],
     },
-    {
-      name: 'Reports',
-      label: t('SIDEBAR.REPORTS'),
-      icon: 'i-lucide-chart-spline',
-      children: [
-        {
-          name: 'Report Overview',
-          label: t('SIDEBAR.REPORTS_OVERVIEW'),
-          to: accountScopedRoute('account_overview_reports'),
-        },
-        {
-          name: 'Report Pipeline',
-          label: 'Dashboard Enterprise',
-          to: accountScopedRoute('pipelines_dashboard_enterprise'),
-          activeOn: ['pipelines_dashboard_enterprise'],
-        },
-        {
-          name: 'Report Conversation',
-          label: t('SIDEBAR.REPORTS_CONVERSATION'),
-          to: accountScopedRoute('conversation_reports'),
-        },
-        {
-          name: 'Report Channels',
-          label: 'Canales',
-          to: accountScopedRoute('channel_reports'),
-          activeOn: ['channel_reports'],
-        },
-      ],
-    },
+    // B2C Commercial Intelligence — visible only for Account 2
+    ...([2].includes(Number(accountId.value))
+      ? [
+          {
+            name: 'B2C Dashboard',
+            label: 'Inteligencia Comercial',
+            icon: 'i-lucide-bar-chart-3',
+            to: accountScopedRoute('b2c_dashboard'),
+            activeOn: ['b2c_dashboard'],
+          },
+        ]
+      : []),
+    ...([2].includes(Number(accountId.value))
+      ? []
+      : [
+          {
+            name: 'Reports',
+            label: t('SIDEBAR.REPORTS'),
+            icon: 'i-lucide-chart-spline',
+            children: [
+              {
+                name: 'Report Overview',
+                label: t('SIDEBAR.REPORTS_OVERVIEW'),
+                to: accountScopedRoute('account_overview_reports'),
+              },
+              {
+                name: 'Report Pipeline',
+                label: 'Dashboard Enterprise',
+                to: accountScopedRoute('pipelines_dashboard_enterprise'),
+                activeOn: ['pipelines_dashboard_enterprise'],
+              },
+              {
+                name: 'Report Conversation',
+                label: t('SIDEBAR.REPORTS_CONVERSATION'),
+                to: accountScopedRoute('conversation_reports'),
+              },
+              {
+                name: 'Report Channels',
+                label: 'Canales',
+                to: accountScopedRoute('channel_reports'),
+                activeOn: ['channel_reports'],
+              },
+            ],
+          },
+        ]),
     {
       name: 'Campaigns',
       label: t('SIDEBAR.CAMPAIGNS'),
@@ -411,11 +432,6 @@ const menuItems = computed(() => {
           name: 'Live chat',
           label: t('SIDEBAR.LIVE_CHAT'),
           to: accountScopedRoute('campaigns_livechat_index'),
-        },
-        {
-          name: 'SMS',
-          label: t('SIDEBAR.SMS'),
-          to: accountScopedRoute('campaigns_sms_index'),
         },
         {
           name: 'WhatsApp',
