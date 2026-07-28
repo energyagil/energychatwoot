@@ -9,6 +9,7 @@ import { useCompaniesStore } from 'dashboard/stores/companies';
 import CompaniesListLayout from 'dashboard/components-next/Companies/CompaniesListLayout.vue';
 import CompaniesCard from 'dashboard/components-next/Companies/CompaniesCard/CompaniesCard.vue';
 import CompanyFormDialog from 'dashboard/components-next/Companies/CompanyFormDialog.vue';
+import { SEMAFORO_OPTIONS } from 'dashboard/components-next/Companies/commercialConstants';
 
 const DEFAULT_SORT_FIELD = 'name';
 const DEBOUNCE_DELAY = 300;
@@ -28,6 +29,7 @@ const uiFlags = computed(() => companiesStore.getUIFlags);
 const searchQuery = computed(() => route.query?.search || '');
 const searchValue = ref(searchQuery.value);
 const pageNumber = computed(() => Number(route.query?.page) || 1);
+const selectedSemaforo = ref(null);
 
 const parseSortSettings = (sortString = '') => {
   const hasDescending = sortString.startsWith('-');
@@ -89,18 +91,27 @@ const fetchCompanies = async (page, search, sort) => {
     updateURLParams(currentPage, currentSearch, currentSort);
   }
 
+  const currentSemaforo = selectedSemaforo.value;
+
   if (currentSearch) {
     await companiesStore.search({
       search: currentSearch,
       page: currentPage,
       sort: currentSort,
+      semaforo: currentSemaforo,
     });
   } else {
     await companiesStore.get({
       page: currentPage,
       sort: currentSort,
+      semaforo: currentSemaforo,
     });
   }
+};
+
+const onSemaforoFilter = value => {
+  selectedSemaforo.value = selectedSemaforo.value === value ? null : value;
+  fetchCompanies(1, searchValue.value, sortParam.value);
 };
 
 const onSearch = debounce(query => {
@@ -146,6 +157,7 @@ onMounted(() => {
 </script>
 
 <template>
+  <!-- eslint-disable vue/no-bare-strings-in-template -->
   <CompaniesListLayout
     :search-value="searchValue"
     :header-title="t('COMPANIES.HEADER')"
@@ -160,6 +172,41 @@ onMounted(() => {
     @search="onSearch"
     @create-company="openCreateDialog"
   >
+    <div class="flex flex-wrap items-center gap-2 mb-4">
+      <span class="text-xs font-medium text-n-slate-11">Semáforo:</span>
+      <button
+        class="px-2.5 py-1 text-xs rounded-full border transition-colors"
+        :class="
+          selectedSemaforo === null
+            ? 'border-n-strong bg-n-alpha-2 text-n-slate-12'
+            : 'border-n-weak text-n-slate-11 hover:bg-n-alpha-2'
+        "
+        @click="onSemaforoFilter(null)"
+      >
+        Todos
+      </button>
+      <button
+        v-for="opt in SEMAFORO_OPTIONS"
+        :key="opt.value"
+        class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs rounded-full border transition-colors"
+        :class="
+          selectedSemaforo === opt.value
+            ? 'border-n-strong bg-n-alpha-2'
+            : 'border-n-weak hover:bg-n-alpha-2'
+        "
+        @click="onSemaforoFilter(opt.value)"
+      >
+        <span class="rounded-full size-2" :class="opt.dotClass" />
+        <span
+          :class="
+            selectedSemaforo === opt.value ? opt.textClass : 'text-n-slate-11'
+          "
+        >
+          {{ opt.label }}
+        </span>
+      </button>
+    </div>
+
     <div v-if="isFetchingList" class="flex items-center justify-center p-8">
       <span class="text-n-slate-11 text-base">{{
         t('COMPANIES.LOADING')
@@ -184,6 +231,7 @@ onMounted(() => {
         :description="company.description"
         :avatar-url="company.avatarUrl"
         :updated-at="company.updatedAt"
+        :financial="company.financial"
         @show-company="handleShowCompany"
       />
     </div>

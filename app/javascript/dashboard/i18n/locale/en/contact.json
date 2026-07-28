@@ -79,11 +79,24 @@
       "TAB_NOTES": "Notes",
       "TAB_REFUELS": "Refuels",
       "TAB_REDEMPTIONS": "Redemptions",
+      "TAB_POINTS": "Points",
       "LAST_REFUEL": "Last refuel:",
       "PTS_SUFFIX": "pts",
       "COMPANY_LABEL": "Company",
       "COMPANY_PLACEHOLDER": "Select company",
       "NO_COMPANY": "No company"
+    },
+    "POINTS": {
+      "AVAILABLE": "Available points",
+      "ACCUMULATED_LITERS": "Accumulated liters",
+      "REDEEMED_COUNT": "Redeemed products",
+      "LAST_REFUEL": "Last refuel",
+      "FOLIO": "Folio",
+      "MEMBER": "Energy Club member",
+      "NOT_MEMBER": "Not a member",
+      "PTS_SUFFIX": "pts",
+      "LITER_SUFFIX": "L",
+      "EMPTY": "No points data"
     },
     "FUEL_HISTORY": {
       "LITERS_ACCUMULATED": "Accumulated liters",

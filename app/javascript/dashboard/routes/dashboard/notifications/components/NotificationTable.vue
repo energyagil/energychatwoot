@@ -45,6 +45,26 @@ export default {
   },
   methods: {
     dynamicTime,
+    notificationTitle(item) {
+      const customTypes = ['collection_alert', 'fraud_alert'];
+      if (customTypes.includes(item.notification_type)) {
+        return item.primary_actor && item.primary_actor.name
+          ? item.primary_actor.name
+          : item.push_message_title;
+      }
+      return `#${
+        item.primary_actor
+          ? item.primary_actor.id
+          : this.$t('NOTIFICATIONS_PAGE.DELETE_TITLE')
+      }`;
+    },
+    notificationIcon(item) {
+      const icons = {
+        collection_alert: 'i-lucide-wallet',
+        fraud_alert: 'i-lucide-shield-alert',
+      };
+      return icons[item.notification_type] || null;
+    },
   },
 };
 </script>
@@ -82,13 +102,7 @@ export default {
               class="overflow-hidden flex-view notification-contant--wrap whitespace-nowrap text-ellipsis"
             >
               <h5 class="notification--title">
-                {{
-                  `#${
-                    notificationItem.primary_actor
-                      ? notificationItem.primary_actor.id
-                      : $t(`NOTIFICATIONS_PAGE.DELETE_TITLE`)
-                  }`
-                }}
+                {{ notificationTitle(notificationItem) }}
               </h5>
               <span
                 class="overflow-hidden notification--message-title whitespace-nowrap text-ellipsis"
@@ -114,6 +128,15 @@ export default {
               :name="notificationItem.primary_actor.meta.assignee.name"
               rounded-full
             />
+            <span
+              v-else-if="notificationIcon(notificationItem)"
+              class="inline-flex items-center justify-center rounded-full size-7 bg-n-alpha-2 text-n-slate-11"
+            >
+              <span
+                class="size-4"
+                :class="notificationIcon(notificationItem)"
+              />
+            </span>
           </td>
           <td>
             <div class="text-right timestamp--column ltr:mr-2 rtl:ml-2">

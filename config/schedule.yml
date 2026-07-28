@@ -68,3 +68,17 @@ remove_orphan_conversations_job:
   cron: '0 */12 * * *'
   class: 'Internal::RemoveOrphanConversationsJob'
   queue: housekeeping
+
+# executed daily at 0800 UTC (~01:00 America/Hermosillo)
+# recomputes the commercial health score and credit semaforo for each client
+commercial_health_score_job:
+  cron: '0 8 * * *'
+  class: 'Commercial::HealthScoreSchedulerJob'
+  queue: scheduled_jobs
+
+# executed daily at 0830 UTC
+# scans consumption/benefits for out-of-pattern behavior (anti-fraud alerts)
+commercial_fraud_scan_job:
+  cron: '30 8 * * *'
+  class: 'Commercial::FraudScanSchedulerJob'
+  queue: scheduled_jobs

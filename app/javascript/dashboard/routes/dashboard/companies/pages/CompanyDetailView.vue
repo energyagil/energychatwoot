@@ -13,6 +13,11 @@ import CompanyContactsTable from 'dashboard/components-next/Companies/CompanyCon
 import CompanyFormDialog from 'dashboard/components-next/Companies/CompanyFormDialog.vue';
 import ConfirmDeleteCompanyDialog from 'dashboard/components-next/Companies/ConfirmDeleteCompanyDialog.vue';
 import CompanyContactFormDialog from 'dashboard/components-next/Companies/CompanyContactFormDialog.vue';
+import SemaforoBadge from 'dashboard/components-next/Companies/SemaforoBadge.vue';
+import CompanyFinancialPanel from 'dashboard/components-next/Companies/CompanyFinancialPanel.vue';
+import CompanyHealthPanel from 'dashboard/components-next/Companies/CompanyHealthPanel.vue';
+import CompanyStatementTable from 'dashboard/components-next/Companies/CompanyStatementTable.vue';
+import CompanyConsumptionChart from 'dashboard/components-next/Companies/CompanyConsumptionChart.vue';
 import ContactAPI from 'dashboard/api/contacts';
 import { useAlert } from 'dashboard/composables';
 
@@ -38,6 +43,15 @@ const contactsMeta = computed(() => companiesStore.getCompanyContactsMeta);
 const isFetchingContacts = computed(
   () => companiesStore.getUIFlags.fetchingItem
 );
+const overview = computed(() => companiesStore.getCompanyFinancials);
+const movements = computed(() => companiesStore.getCompanyMovements);
+const movementsMeta = computed(() => companiesStore.getCompanyMovementsMeta);
+const movementsPage = ref(1);
+
+const onMovementsPageChange = page => {
+  movementsPage.value = page;
+  companiesStore.fetchMovements(companyId.value, page);
+};
 
 const openEditDialog = () => editDialogRef.value?.open();
 const openDeleteDialog = () => deleteDialogRef.value?.open();
@@ -99,18 +113,24 @@ const onContactsPageChange = page => {
 
 const fetchData = async () => {
   isLoading.value = true;
-  await companiesStore.show(companyId.value);
-  await Promise.all([
-    companiesStore.fetchStats(companyId.value),
-    companiesStore.fetchContacts(companyId.value, 1),
-  ]);
-  isLoading.value = false;
+  try {
+    await companiesStore.show(companyId.value);
+    await Promise.allSettled([
+      companiesStore.fetchStats(companyId.value),
+      companiesStore.fetchContacts(companyId.value, 1),
+      companiesStore.fetchFinancials(companyId.value),
+      companiesStore.fetchMovements(companyId.value, 1),
+    ]);
+  } finally {
+    isLoading.value = false;
+  }
 };
 
 onMounted(fetchData);
 </script>
 
 <template>
+  <!-- eslint-disable vue/no-bare-strings-in-template -->
   <div class="flex flex-col flex-1 h-full overflow-auto bg-n-surface-1">
     <!-- Loading -->
     <div
@@ -152,6 +172,7 @@ onMounted(fetchData);
                 </span>
               </div>
             </div>
+            <SemaforoBadge v-if="overview" :value="overview.semaforo" />
           </div>
           <div class="flex items-center gap-2">
             <Button
@@ -171,6 +192,30 @@ onMounted(fetchData);
               @click="openDeleteDialog"
             />
           </div>
+        </div>
+      </div>
+
+      <!-- Panel comercial: salud, semaforo, financiero, estado de cuenta -->
+      <div v-if="overview && overview.financial" class="px-6 pt-6 space-y-6">
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <CompanyHealthPanel
+            :score="overview.healthScore"
+            :factors="overview.healthFactors"
+            :semaforo="overview.semaforo"
+            :comportamiento="overview.comportamiento"
+          />
+          <CompanyConsumptionChart :data="overview.comparativoMensual || []" />
+        </div>
+        <CompanyFinancialPanel :financial="overview.financial" />
+        <div>
+          <h2 class="mb-3 text-base font-semibold text-n-slate-12">
+            Estado de cuenta
+          </h2>
+          <CompanyStatementTable
+            :movements="movements"
+            :meta="movementsMeta"
+            @page-change="onMovementsPageChange"
+          />
         </div>
       </div>
 

@@ -36,6 +36,8 @@
       "SLA_MISSED_RESOLUTION": "Violación de SLA",
       "PARTICIPATING_CONVERSATION_NEW_MESSAGE": "Nuevo mensaje",
       "ASSIGNED_CONVERSATION_NEW_MESSAGE": "Nuevo mensaje",
+      "COLLECTION_ALERT": "Cobranza",
+      "FRAUD_ALERT": "Antifraude",
       "SNOOZED_UNTIL": "Pospuesto por {time}",
       "SNOOZED_ENDS": "Posponer finalizado"
     },

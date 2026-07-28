@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_05_19_184208) do
+ActiveRecord::Schema[7.1].define(version: 2026_07_16_000004) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -659,6 +659,7 @@ ActiveRecord::Schema[7.1].define(version: 2026_05_19_184208) do
     t.string "country_code", default: ""
     t.boolean "blocked", default: false, null: false
     t.bigint "company_id"
+    t.bigint "fleet_id"
     t.index "lower((email)::text), account_id", name: "index_contacts_on_lower_email_account_id"
     t.index ["account_id", "contact_type"], name: "index_contacts_on_account_id_and_contact_type"
     t.index ["account_id", "email", "phone_number", "identifier"], name: "index_contacts_on_nonempty_fields", where: "(((email)::text <> ''::text) OR ((phone_number)::text <> ''::text) OR ((identifier)::text <> ''::text))"
@@ -668,6 +669,7 @@ ActiveRecord::Schema[7.1].define(version: 2026_05_19_184208) do
     t.index ["blocked"], name: "index_contacts_on_blocked"
     t.index ["company_id"], name: "index_contacts_on_company_id"
     t.index ["email", "account_id"], name: "uniq_email_per_account_contact", unique: true
+    t.index ["fleet_id"], name: "index_contacts_on_fleet_id"
     t.index ["identifier", "account_id"], name: "uniq_identifier_per_account_contact", unique: true
     t.index ["name", "email", "phone_number", "identifier"], name: "index_contacts_on_name_email_phone_number_identifier", opclass: :gin_trgm_ops, using: :gin
     t.index ["phone_number", "account_id"], name: "index_contacts_on_phone_number_and_account_id"
@@ -846,6 +848,86 @@ ActiveRecord::Schema[7.1].define(version: 2026_05_19_184208) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["name", "account_id"], name: "index_email_templates_on_name_and_account_id", unique: true
+  end
+
+  create_table "energy_client_financials", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "company_id"
+    t.integer "modalidad", default: 0, null: false
+    t.date "fecha_alta"
+    t.string "moneda", default: "MXN", null: false
+    t.decimal "saldo_inicial", precision: 15, scale: 2, default: "0.0"
+    t.decimal "linea_credito", precision: 15, scale: 2, default: "0.0"
+    t.decimal "saldo_disponible", precision: 15, scale: 2, default: "0.0"
+    t.decimal "saldo_pendiente", precision: 15, scale: 2, default: "0.0"
+    t.decimal "consumo_mes_litros", precision: 15, scale: 3, default: "0.0"
+    t.decimal "consumo_mes_importe", precision: 15, scale: 2, default: "0.0"
+    t.date "proximo_vencimiento"
+    t.integer "dias_vencido", default: 0, null: false
+    t.integer "semaforo"
+    t.integer "health_score"
+    t.jsonb "health_factors", default: {}, null: false
+    t.datetime "sincronizado_en"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "fleet_id"
+    t.index ["account_id"], name: "index_energy_client_financials_on_account_id"
+    t.index ["company_id"], name: "index_energy_client_financials_on_company_id", unique: true
+    t.index ["fleet_id"], name: "index_energy_client_financials_on_fleet_id", unique: true
+    t.index ["health_score"], name: "index_energy_client_financials_on_health_score"
+    t.index ["semaforo"], name: "index_energy_client_financials_on_semaforo"
+  end
+
+  create_table "energy_client_movements", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "company_id"
+    t.datetime "fecha", null: false
+    t.integer "tipo", default: 0, null: false
+    t.string "concepto"
+    t.decimal "monto", precision: 15, scale: 2, default: "0.0", null: false
+    t.decimal "saldo_resultante", precision: 15, scale: 2
+    t.string "referencia"
+    t.integer "estatus", default: 0, null: false
+    t.string "external_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "fleet_id"
+    t.index ["account_id"], name: "index_energy_client_movements_on_account_id"
+    t.index ["company_id", "fecha"], name: "index_energy_client_movements_on_company_id_and_fecha"
+    t.index ["company_id"], name: "index_energy_client_movements_on_company_id"
+    t.index ["external_id"], name: "index_energy_client_movements_on_external_id"
+    t.index ["fleet_id"], name: "index_energy_client_movements_on_fleet_id"
+  end
+
+  create_table "energy_fleets", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "name", null: false
+    t.integer "tipo", default: 0, null: false
+    t.string "lider_nombre"
+    t.string "lider_telefono"
+    t.string "lider_email"
+    t.integer "estatus", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_energy_fleets_on_account_id"
+  end
+
+  create_table "energy_fraud_alerts", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "contact_id", null: false
+    t.integer "tipo", default: 0, null: false
+    t.integer "severidad", default: 0, null: false
+    t.integer "score", default: 0, null: false
+    t.jsonb "detalle", default: {}, null: false
+    t.integer "estatus", default: 0, null: false
+    t.datetime "detectado_en"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "estatus"], name: "index_energy_fraud_alerts_on_account_id_and_estatus"
+    t.index ["account_id"], name: "index_energy_fraud_alerts_on_account_id"
+    t.index ["contact_id", "tipo"], name: "index_energy_fraud_alerts_on_contact_id_and_tipo", unique: true
+    t.index ["contact_id"], name: "index_energy_fraud_alerts_on_contact_id"
+    t.index ["severidad"], name: "index_energy_fraud_alerts_on_severidad"
   end
 
   create_table "folders", force: :cascade do |t|
@@ -1392,6 +1474,16 @@ ActiveRecord::Schema[7.1].define(version: 2026_05_19_184208) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "contacts", "energy_fleets", column: "fleet_id"
+  add_foreign_key "energy_client_financials", "accounts"
+  add_foreign_key "energy_client_financials", "companies"
+  add_foreign_key "energy_client_financials", "energy_fleets", column: "fleet_id"
+  add_foreign_key "energy_client_movements", "accounts"
+  add_foreign_key "energy_client_movements", "companies"
+  add_foreign_key "energy_client_movements", "energy_fleets", column: "fleet_id"
+  add_foreign_key "energy_fleets", "accounts"
+  add_foreign_key "energy_fraud_alerts", "accounts"
+  add_foreign_key "energy_fraud_alerts", "contacts"
   add_foreign_key "inboxes", "portals"
   add_foreign_key "pipeline_activities", "accounts"
   add_foreign_key "pipeline_activities", "pipeline_opportunities"

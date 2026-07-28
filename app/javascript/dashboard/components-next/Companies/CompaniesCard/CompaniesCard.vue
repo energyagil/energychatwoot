@@ -6,6 +6,11 @@ import { formatDistanceToNow } from 'date-fns';
 import CardLayout from 'dashboard/components-next/CardLayout.vue';
 import Avatar from 'dashboard/components-next/avatar/Avatar.vue';
 import Icon from 'dashboard/components-next/icon/Icon.vue';
+import SemaforoBadge from 'dashboard/components-next/Companies/SemaforoBadge.vue';
+import {
+  getHealthColor,
+  getSemaforoOption,
+} from 'dashboard/components-next/Companies/commercialConstants';
 
 const props = defineProps({
   id: { type: Number, required: true },
@@ -15,6 +20,7 @@ const props = defineProps({
   description: { type: String, default: '' },
   avatarUrl: { type: String, default: '' },
   updatedAt: { type: [String, Number], default: null },
+  financial: { type: Object, default: null },
 });
 
 const emit = defineEmits(['showCompany']);
@@ -31,12 +37,35 @@ const formattedUpdatedAt = computed(() => {
   if (!props.updatedAt) return '';
   return formatDistanceToNow(new Date(props.updatedAt), { addSuffix: true });
 });
+
+const semaforoOption = computed(() =>
+  props.financial ? getSemaforoOption(props.financial.semaforo) : null
+);
+const healthScore = computed(() =>
+  props.financial ? props.financial.healthScore : null
+);
+const healthColor = computed(() => getHealthColor(healthScore.value || 0));
+const saldoDisponible = computed(() => {
+  if (!props.financial) return null;
+  return (Number(props.financial.saldoDisponible) || 0).toLocaleString(
+    'es-MX',
+    {
+      style: 'currency',
+      currency: 'MXN',
+      maximumFractionDigits: 0,
+    }
+  );
+});
 </script>
 
 <template>
+  <!-- eslint-disable vue/no-bare-strings-in-template -->
   <CardLayout
     layout="row"
-    class="cursor-pointer group"
+    class="transition-colors border-l-4 cursor-pointer group"
+    :class="
+      semaforoOption ? semaforoOption.borderClass : 'border-l-transparent'
+    "
     @click="onClickViewDetails"
   >
     <div class="flex items-center justify-start flex-1 gap-4">
@@ -54,6 +83,10 @@ const formattedUpdatedAt = computed(() => {
           <span class="text-base font-medium truncate text-n-slate-12">
             {{ displayName }}
           </span>
+          <SemaforoBadge
+            v-if="financial && financial.semaforo"
+            :value="financial.semaforo"
+          />
           <span
             v-if="domain && description"
             class="inline-flex items-center gap-1.5 text-sm text-n-slate-11 truncate"
@@ -84,6 +117,25 @@ const formattedUpdatedAt = computed(() => {
             >
               <Icon icon="i-lucide-contact" size="size-3.5 text-n-slate-11" />
               {{ t('COMPANIES.CONTACTS_COUNT', { n: contactsCount }) }}
+            </span>
+            <div
+              v-if="financial && healthScore != null"
+              class="w-px h-3 bg-n-slate-6"
+            />
+            <span
+              v-if="financial && healthScore != null"
+              class="inline-flex items-center gap-1.5 text-sm"
+              :class="healthColor.textClass"
+            >
+              <span class="rounded-full size-2" :class="healthColor.dotClass" />
+              Salud {{ healthScore }}%
+            </span>
+            <span
+              v-if="saldoDisponible"
+              class="inline-flex items-center gap-1.5 text-sm text-n-slate-11 truncate"
+            >
+              <Icon icon="i-lucide-wallet" size="size-3.5 text-n-slate-11" />
+              {{ saldoDisponible }}
             </span>
           </div>
           <span

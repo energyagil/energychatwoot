@@ -45,6 +45,12 @@ const getMessageClasses = {
 const primaryActor = computed(() => props.inboxItem?.primaryActor);
 const meta = computed(() => primaryActor.value?.meta);
 const assigneeMeta = computed(() => meta.value?.sender);
+// Commercial alerts (cobranza / antifraude) have no conversation sender;
+// fall back to the actor name so the avatar shows initials instead of crashing.
+const avatarName = computed(
+  () => assigneeMeta.value?.name || primaryActor.value?.name || ''
+);
+const avatarSrc = computed(() => assigneeMeta.value?.thumbnail || '');
 const isUnread = computed(() => !props.inboxItem?.readAt);
 const inbox = computed(() => props.stateInbox);
 
@@ -91,7 +97,10 @@ const formatPushMessage = message => {
 };
 
 const formattedMessage = computed(() => {
-  const messageContent = `<span class="${messageClasses.value.normal}">${formatPushMessage(props.inboxItem?.pushMessageBody || '')}</span>`;
+  // Conversation notifications carry a body; commercial alerts only a title.
+  const messageBody =
+    props.inboxItem?.pushMessageBody || props.inboxItem?.pushMessageTitle || '';
+  const messageContent = `<span class="${messageClasses.value.normal}">${formatPushMessage(messageBody)}</span>`;
 
   return isUnread.value
     ? `<span class="inline-flex flex-shrink-0 w-2 h-2 mb-px rounded-full bg-n-iris-10 ltr:mr-1 rtl:ml-1"></span> ${messageContent}`
@@ -160,8 +169,8 @@ onBeforeMount(contextMenuActions.close);
   >
     <div class="flex items-start gap-2">
       <Avatar
-        :name="assigneeMeta.name"
-        :src="assigneeMeta.thumbnail"
+        :name="avatarName"
+        :src="avatarSrc"
         :size="20"
         rounded-full
         class="mt-1"

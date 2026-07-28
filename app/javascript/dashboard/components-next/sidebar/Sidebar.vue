@@ -388,6 +388,27 @@ const menuItems = computed(() => {
             to: accountScopedRoute('b2c_dashboard'),
             activeOn: ['b2c_dashboard'],
           },
+          {
+            name: 'Fleets',
+            label: 'Flotillas',
+            icon: 'i-lucide-truck',
+            to: accountScopedRoute('fleets_dashboard_index'),
+            activeOn: ['fleets_dashboard_index', 'fleets_dashboard_detail'],
+          },
+          {
+            name: 'Fraud Alerts',
+            label: 'Alertas',
+            icon: 'i-lucide-shield-alert',
+            to: accountScopedRoute('fraud_alerts_index'),
+            activeOn: ['fraud_alerts_index'],
+          },
+          {
+            name: 'Energy Club',
+            label: 'Energy Club',
+            icon: 'i-lucide-id-card',
+            to: accountScopedRoute('energy_club_index'),
+            activeOn: ['energy_club_index'],
+          },
         ]
       : []),
     ...([2].includes(Number(accountId.value))

@@ -23,13 +23,19 @@ class CompanyAPI extends ApiClient {
   }
 
   get(params = {}) {
-    const { page = 1, sort = 'name' } = params;
-    const requestURL = `${this.url}?${buildCompanyParams(page, sort)}`;
+    const { page = 1, sort = 'name', semaforo = null } = params;
+    let requestURL = `${this.url}?${buildCompanyParams(page, sort)}`;
+    if (semaforo) {
+      requestURL = `${requestURL}&semaforo=${semaforo}`;
+    }
     return axios.get(requestURL);
   }
 
-  search(query = '', page = 1, sort = 'name') {
-    const requestURL = `${this.url}/search?${buildSearchParams(query, page, sort)}`;
+  search(query = '', page = 1, sort = 'name', semaforo = null) {
+    let requestURL = `${this.url}/search?${buildSearchParams(query, page, sort)}`;
+    if (semaforo) {
+      requestURL = `${requestURL}&semaforo=${semaforo}`;
+    }
     return axios.get(requestURL);
   }
 
@@ -39,6 +45,18 @@ class CompanyAPI extends ApiClient {
 
   getStats(companyId) {
     return axios.get(`${this.url}/${companyId}/stats`);
+  }
+
+  getFinancials(companyId) {
+    return axios.get(`${this.url}/${companyId}/financials`);
+  }
+
+  getMovements(companyId, page = 1, tipo = null) {
+    let requestURL = `${this.url}/${companyId}/movements?page=${page}`;
+    if (tipo) {
+      requestURL = `${requestURL}&tipo=${tipo}`;
+    }
+    return axios.get(requestURL);
   }
 }
 

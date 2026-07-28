@@ -8,7 +8,7 @@ class Api::V1::Accounts::CompaniesController < Api::V1::Accounts::BaseController
   RESULTS_PER_PAGE = 25
 
   before_action :set_current_page, only: [:index, :search]
-  before_action :fetch_company, only: [:show, :update, :destroy, :contacts, :stats]
+  before_action :fetch_company, only: [:show, :update, :destroy, :contacts, :stats, :financials, :movements]
 
   def index
     @companies = fetch_companies(resolved_companies)
@@ -79,10 +79,49 @@ class Api::V1::Accounts::CompaniesController < Api::V1::Accounts::BaseController
     }
   end
 
+  def financials
+    render json: Commercial::CompanyOverviewService.new(@company).call
+  end
+
+  def movements
+    movements = @company.movements.recent_first
+    movements = movements.where(tipo: params[:tipo]) if params[:tipo].present?
+    movements = movements.page(params[:page] || 1).per(RESULTS_PER_PAGE)
+
+    render json: {
+      movements: movements.map { |movement| movement_payload(movement) },
+      meta: {
+        current_page: movements.current_page,
+        total_count: movements.total_count,
+        total_pages: movements.total_pages
+      }
+    }
+  end
+
   private
 
+  def movement_payload(movement)
+    {
+      id: movement.id,
+      fecha: movement.fecha,
+      tipo: movement.tipo,
+      concepto: movement.concepto,
+      monto: movement.monto,
+      saldo_resultante: movement.saldo_resultante,
+      referencia: movement.referencia,
+      estatus: movement.estatus
+    }
+  end
+
   def resolved_companies
-    @resolved_companies ||= Current.account.companies
+    @resolved_companies ||= begin
+      scope = Current.account.companies.includes(:financial)
+      if params[:semaforo].present? && EnergyClientFinancial.semaforos.key?(params[:semaforo])
+        scope = scope.where(financial: { semaforo: EnergyClientFinancial.semaforos[params[:semaforo]] })
+                     .references(:financial)
+      end
+      scope
+    end
   end
 
   def set_current_page

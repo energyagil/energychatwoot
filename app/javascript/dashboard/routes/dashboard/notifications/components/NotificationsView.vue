@@ -27,11 +27,27 @@ export default {
       window.history.pushState({}, null, `${this.$route.path}?page=${page}`);
       this.$store.dispatch('notifications/get', { page });
     },
+    notificationRoute(notification) {
+      const {
+        primary_actor_id: primaryActorId,
+        primary_actor: primaryActor,
+        notification_type: notificationType,
+      } = notification;
+      const base = `/app/accounts/${this.accountId}`;
+
+      // Commercial alerts do not point to a conversation.
+      if (notificationType === 'collection_alert') {
+        return `${base}/companies/${primaryActorId}`;
+      }
+      if (notificationType === 'fraud_alert') {
+        return `${base}/fraud-alerts`;
+      }
+      return `${base}/conversations/${primaryActor.id}`;
+    },
     openConversation(notification) {
       const {
         primary_actor_id: primaryActorId,
         primary_actor_type: primaryActorType,
-        primary_actor: { id: conversationId },
         notification_type: notificationType,
       } = notification;
 
@@ -45,9 +61,7 @@ export default {
         unreadCount: this.meta.unreadCount,
       });
 
-      this.$router.push(
-        `/app/accounts/${this.accountId}/conversations/${conversationId}`
-      );
+      this.$router.push(this.notificationRoute(notification));
     },
     onMarkAllDoneClick() {
       useTrack(ACCOUNT_EVENTS.MARK_AS_READ_NOTIFICATIONS);

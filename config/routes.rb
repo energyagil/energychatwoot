@@ -178,6 +178,26 @@ Rails.application.routes.draw do
             member do
               get :contacts
               get :stats
+              get :financials
+              get :movements
+            end
+          end
+          resources :energy_fleets, only: [:index, :show] do
+            collection do
+              get :dashboard
+            end
+            member do
+              get :financials
+              get :movements
+              get :members
+            end
+          end
+          resources :energy_fraud_alerts, only: [:index, :update]
+          resources :energy_club_contacts, only: [] do
+            collection do
+              get :lookup
+              post :complete
+              post :merge
             end
           end
           resources :pipelines do

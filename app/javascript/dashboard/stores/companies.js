@@ -11,6 +11,9 @@ export const useCompaniesStore = createStore({
     companyStats: {},
     companyContacts: [],
     companyContactsMeta: {},
+    companyFinancials: null,
+    companyMovements: [],
+    companyMovementsMeta: {},
   }),
   getters: {
     getCompaniesList: state => {
@@ -25,14 +28,22 @@ export const useCompaniesStore = createStore({
       camelcaseKeys(state.companyContacts, { deep: true }),
     getCompanyContactsMeta: state =>
       camelcaseKeys(state.companyContactsMeta, { deep: true }),
+    getCompanyFinancials: state =>
+      state.companyFinancials
+        ? camelcaseKeys(state.companyFinancials, { deep: true })
+        : null,
+    getCompanyMovements: state =>
+      camelcaseKeys(state.companyMovements, { deep: true }),
+    getCompanyMovementsMeta: state =>
+      camelcaseKeys(state.companyMovementsMeta, { deep: true }),
   },
   actions: () => ({
-    async search({ search, page, sort }) {
+    async search({ search, page, sort, semaforo = null }) {
       this.setUIFlag({ fetchingList: true });
       try {
         const {
           data: { payload, meta },
-        } = await CompanyAPI.search(search, page, sort);
+        } = await CompanyAPI.search(search, page, sort, semaforo);
         this.records = payload;
         this.setMeta(meta);
       } catch (error) {
@@ -63,6 +74,27 @@ export const useCompaniesStore = createStore({
         throwErrorMessage(error);
       } finally {
         this.setUIFlag({ fetchingItem: false });
+      }
+    },
+
+    async fetchFinancials(companyId) {
+      try {
+        const { data } = await CompanyAPI.getFinancials(companyId);
+        this.companyFinancials = data;
+      } catch (error) {
+        throwErrorMessage(error);
+      }
+    },
+
+    async fetchMovements(companyId, page = 1, tipo = null) {
+      try {
+        const {
+          data: { movements, meta },
+        } = await CompanyAPI.getMovements(companyId, page, tipo);
+        this.companyMovements = movements;
+        this.companyMovementsMeta = meta;
+      } catch (error) {
+        throwErrorMessage(error);
       }
     },
   }),

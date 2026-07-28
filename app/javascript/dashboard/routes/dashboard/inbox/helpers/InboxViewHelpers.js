@@ -13,4 +13,6 @@ export const NOTIFICATION_TYPES_MAPPING = {
   SLA_MISSED_FIRST_RESPONSE: ['i-lucide-heart-crack', 'text-n-ruby-11'],
   SLA_MISSED_NEXT_RESPONSE: ['i-lucide-heart-crack', 'text-n-ruby-11'],
   SLA_MISSED_RESOLUTION: ['i-lucide-heart-crack', 'text-n-ruby-11'],
+  COLLECTION_ALERT: ['i-lucide-wallet', 'text-n-amber-11'],
+  FRAUD_ALERT: ['i-lucide-shield-alert', 'text-n-ruby-11'],
 };

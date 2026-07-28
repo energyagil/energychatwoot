@@ -15,6 +15,7 @@ import ContactMerge from 'dashboard/components-next/Contacts/ContactsSidebar/Con
 import ContactCustomAttributes from 'dashboard/components-next/Contacts/ContactsSidebar/ContactCustomAttributes.vue';
 import ContactFuelHistory from 'dashboard/components-next/Contacts/ContactsSidebar/ContactFuelHistory.vue';
 import ContactRedeemedProducts from 'dashboard/components-next/Contacts/ContactsSidebar/ContactRedeemedProducts.vue';
+import ContactPuntos from 'dashboard/components-next/Contacts/ContactsSidebar/ContactPuntos.vue';
 
 const store = useStore();
 const route = useRoute();
@@ -47,6 +48,7 @@ const CONTACT_TABS_OPTIONS = [
 
 const allTabs = computed(() => [
   { value: 'attributes', label: t('CONTACT_PANEL.ENERGY.TAB_DATA') },
+  { value: 'puntos', label: t('CONTACT_PANEL.ENERGY.TAB_POINTS') },
   { value: 'history', label: t('CONTACT_PANEL.ENERGY.TAB_CONVERSATIONS') },
   { value: 'notes', label: t('CONTACT_PANEL.ENERGY.TAB_NOTES') },
   { value: 'recargas', label: t('CONTACT_PANEL.ENERGY.TAB_REFUELS') },
@@ -179,6 +181,7 @@ onMounted(() => {
             v-if="activeTab === 'attributes'"
             :selected-contact="selectedContact"
           />
+          <ContactPuntos v-if="activeTab === 'puntos'" />
           <ContactNotes v-if="activeTab === 'notes'" />
           <ContactHistory v-if="activeTab === 'history'" />
           <ContactFuelHistory v-if="activeTab === 'recargas'" />

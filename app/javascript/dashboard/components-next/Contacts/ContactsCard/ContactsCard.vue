@@ -16,6 +16,7 @@ const props = defineProps({
   name: { type: String, default: '' },
   email: { type: String, default: '' },
   additionalAttributes: { type: Object, default: () => ({}) },
+  customAttributes: { type: Object, default: () => ({}) },
   phoneNumber: { type: String, default: '' },
   thumbnail: { type: String, default: '' },
   availabilityStatus: { type: String, default: null },
@@ -38,6 +39,12 @@ const { t } = useI18n();
 const puntosDisponibles = computed(() => {
   const pts = props.additionalAttributes?.puntosDisponibles;
   return pts != null ? Number(pts).toLocaleString('es-MX') : null;
+});
+
+const isEnergyClub = computed(() => {
+  const ca = props.customAttributes || {};
+  // El store camelIza las claves (esEnergyClub); toleramos ambas por robustez.
+  return ca.esEnergyClub === true || ca.es_energy_club === true;
 });
 
 const ultimaRecarga = computed(() => {
@@ -124,6 +131,7 @@ const handleAvatarHover = isHovered => {
 </script>
 
 <template>
+  <!-- eslint-disable vue/no-bare-strings-in-template -->
   <div class="relative">
     <CardLayout
       :key="id"
@@ -164,6 +172,13 @@ const handleAvatarHover = isHovered => {
           <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
             <span class="text-base font-medium truncate text-n-slate-12">
               {{ name }}
+            </span>
+            <span
+              v-if="isEnergyClub"
+              class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-amber-400/15 text-amber-600 dark:text-amber-400"
+            >
+              <span class="i-lucide-crown size-3" />
+              Energy Club
             </span>
             <span class="inline-flex items-center gap-1">
               <span

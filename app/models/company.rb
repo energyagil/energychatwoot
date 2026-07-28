@@ -26,6 +26,9 @@ class Company < ApplicationRecord
 
   belongs_to :account
   has_many :contacts, dependent: :nullify
+  has_many :pipeline_opportunities, dependent: :nullify
+  has_one :financial, class_name: 'EnergyClientFinancial', dependent: :destroy
+  has_many :movements, class_name: 'EnergyClientMovement', dependent: :destroy
 
   scope :ordered_by_name, -> { order(:name) }
   scope :search_by_name_or_domain, lambda { |query|
@@ -39,4 +42,16 @@ class Company < ApplicationRecord
       )
     )
   }
+
+  # Used as the notification primary_actor payload (see Notification#push_event_data).
+  # `meta` must be present because the notifications UI reads primary_actor.meta.
+  def push_event_data
+    {
+      id: id,
+      name: name,
+      account_id: account_id,
+      type: 'company',
+      meta: {}
+    }
+  end
 end

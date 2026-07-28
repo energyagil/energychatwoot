@@ -167,7 +167,9 @@
       "conversation_mention": "Mención",
       "sla_missed_first_response": "SLA perdido",
       "sla_missed_next_response": "SLA perdido",
-      "sla_missed_resolution": "SLA perdido"
+      "sla_missed_resolution": "SLA perdido",
+      "collection_alert": "Cobranza",
+      "fraud_alert": "Antifraude"
     }
   },
   "NETWORK": {

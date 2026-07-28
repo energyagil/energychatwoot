@@ -67,6 +67,8 @@ class Account < ApplicationRecord
   has_many :categories, dependent: :destroy_async, class_name: '::Category'
   has_many :companies, dependent: :destroy_async
   has_many :contacts, dependent: :destroy_async
+  has_many :energy_fleets, dependent: :destroy_async
+  has_many :energy_fraud_alerts, dependent: :destroy_async
   has_many :pipelines, dependent: :destroy_async
   has_many :pipeline_opportunities, dependent: :destroy_async
   has_many :conversations, dependent: :destroy_async

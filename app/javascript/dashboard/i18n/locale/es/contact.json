@@ -79,11 +79,24 @@
       "TAB_NOTES": "Notas",
       "TAB_REFUELS": "Recargas",
       "TAB_REDEMPTIONS": "Canjes",
+      "TAB_POINTS": "Puntos",
       "LAST_REFUEL": "Última recarga:",
       "PTS_SUFFIX": "pts",
       "COMPANY_LABEL": "Empresa",
       "COMPANY_PLACEHOLDER": "Seleccionar empresa",
       "NO_COMPANY": "Sin empresa"
+    },
+    "POINTS": {
+      "AVAILABLE": "Puntos disponibles",
+      "ACCUMULATED_LITERS": "Litros acumulados",
+      "REDEEMED_COUNT": "Productos canjeados",
+      "LAST_REFUEL": "Última recarga",
+      "FOLIO": "Folio",
+      "MEMBER": "Miembro Energy Club",
+      "NOT_MEMBER": "No es miembro",
+      "PTS_SUFFIX": "pts",
+      "LITER_SUFFIX": "L",
+      "EMPTY": "Sin datos de puntos"
     },
     "FUEL_HISTORY": {
       "LITERS_ACCUMULATED": "Litros acumulados",

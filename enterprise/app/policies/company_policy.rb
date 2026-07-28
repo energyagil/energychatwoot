@@ -30,4 +30,12 @@ class CompanyPolicy < ApplicationPolicy
   def stats?
     true
   end
+
+  def financials?
+    true
+  end
+
+  def movements?
+    true
+  end
 end

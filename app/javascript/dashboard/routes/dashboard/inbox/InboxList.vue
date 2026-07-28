@@ -170,11 +170,19 @@ const openConversation = async notificationItem => {
     id,
     primaryActorId,
     primaryActorType,
-    primaryActor: { inboxId, id: conversationId },
+    primaryActor,
     notificationType,
   } = notificationItem;
+  const accountId = route.params.accountId;
 
-  if (route.params.id === String(conversationId)) return;
+  // Commercial alerts do not point to a conversation.
+  const customRoute = {
+    collection_alert: `/app/accounts/${accountId}/companies/${primaryActorId}`,
+    fraud_alert: `/app/accounts/${accountId}/fraud-alerts`,
+  }[notificationType];
+
+  const conversationId = primaryActor?.id;
+  if (!customRoute && route.params.id === String(conversationId)) return;
 
   useTrack(INBOX_EVENTS.OPEN_CONVERSATION_VIA_INBOX, {
     notificationType,
@@ -191,10 +199,18 @@ const openConversation = async notificationItem => {
     // to update the unread count in the store realtime
     store.dispatch('notifications/unReadCount');
 
-    router.push({
-      name: 'inbox_view_conversation',
-      params: { inboxId, type: 'conversation', id: conversationId },
-    });
+    if (customRoute) {
+      router.push(customRoute);
+    } else {
+      router.push({
+        name: 'inbox_view_conversation',
+        params: {
+          inboxId: primaryActor?.inboxId,
+          type: 'conversation',
+          id: conversationId,
+        },
+      });
+    }
   } catch {
     // error
   }
